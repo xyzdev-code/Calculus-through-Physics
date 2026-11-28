@@ -13,7 +13,7 @@ I shall use \(\brc\) to indicate the separation vector between the two charges, 
 \end{equation}
 
 
-\emph{Potentials} are one of the most important constructs we are going to use, it is related to \emph{potential energy}. If a charge \(q\) has an electric potential energy \(U\), then \(U=qV\) where \(V\) is the potential. In other words, it is the electric potential energy per unit of electric charge. It bears the unit of \emph{volt}. With this, we will now tackle a famous law, the \textbf{Child-Langmuir law}. 
+\emph{Potentials} are one of the most important constructs we are going to use, it is related to \emph{potential energy}. If a charge \(q\) has an electric potential energy \(U\), then \(U=qV\) where \(V\) is the potential. In other words, it is the electric potential energy per unit of electric charge. It bears the unit of \emph{volt}. With this, we will now tackle a famous law, the \textbf{Child-Langmuir's law}. 
 
 
 Imagine two parallel metal plates separated by a gap of vacuum with a distance \(d\) along the x-axis. Electrons are "boiled" off one of the hot metal plates at \(x=0\), held at a potential of \(0\si{\volt}\). The electrons accelerate across the gap to the other plate at \(x=d\), held at a positive potential \(V_0\), meaning any charge \(q\) travelling from the prior plate to this plate will gain \(qV_0\) worth of electric potential energy. If we allow this process to continue for a while, a steady current \(\vec{I}\) will be formed between the plates.\footnote{For the purposes of this text, we will assume the plates are large relative to the separation between the plates, so \emph{edge effects} can be ignored.} 
@@ -57,4 +57,45 @@ Do you see it? Yes, we have seen the mighty \textbf{derivative} in action. The \
 \end{definition}
 
 
-Getting the notation out of the way, \(\odv{}{x}\) is a \emph{whole}, you would treat it as one object, it is importantly not a \emph{fraction} with d in its numerator and d\(x\) in its denominator. To save some strokes, we can also write \Cref{derivative} as \(\odv{f}{x}\). Even with the definition, the derivative may still seem elusive. For example, with is \(\lim_{h\to 0}\)? For now, we will say this means that \(h\) \emph{approaches} 0. Obviously, \(h\) cannot be 0, but as \(h\) becomes smaller and smaller, our expression in \Cref{derivative} will become more accurate. Qualitatively, if a function looks very steep around a certain point, any small perturbation on inputs around that point is likely to have a larger effect on the output, hence the derivative will also be larger. 
+Getting the notation out of the way, \(\odv{}{x}\) is a \emph{whole}, you would treat it as one object, it is importantly not a \emph{fraction} with d in its numerator and d\(x\) in its denominator. To save some strokes, we can also write \Cref{derivative} as \(\odv{f}{x}\). Even with the definition, the derivative may still seem elusive. For example, what is \(\lim_{h\to 0}\)? For now, we will say this means that \(h\) \emph{approaches} 0; \(h\) becomes so small, getting arbitrarily close to 0 but does not equal 0 itself. But why do we need \(h\) to satisfy this condition?\footnote{The following explanation is in no way rigorous, but it is to motivate the limit used. The rigorous explanation is the \emph{epsilon-delta definition}.} Because the sensitivity of a function may change as its inputs vary, but the function's sensitivity does not vary if we zoom in on any point sufficiently. Sensitivity in our case refers to the ratio of the change of a function's output to the change of the function's input.
+
+
+\begin{example}
+  Linear functions have the same sensitivity throughout. For a linear function \(f(x)=mx+c\), if we took the ratio of the change in output to some change in input:
+  \begin{align*}
+    \frac{f(x+a)-f(x)}{x+a-x} &= \frac{m(x+a)+c-mx-c}{a} \\
+                          &= m
+  \end{align*}
+\end{example}
+\begin{example}
+  Quadratic functions \(f(x)=ax^2+bx+c\), however, do not have the above property:
+  \begin{align*}
+    \frac{f(x+d)-f(x)}{d} &= \frac{a(x+d)^2+b(x+d)-ax^2-bx}{d} \\
+                          &= \frac{2axd+ad^2+bd}{d} \\
+                          &= 2ax+ad+b
+  \end{align*}
+
+
+  The \(x\) dependence in the last line shows that the sensitivity changes across different \(x\) values. In fact, changes in \(d\) will also impact the ratio.
+\end{example}
+
+
+This segues perfectly into the critical intuition for derivatives. What if we could forgo the \(d\) dependence, by ensuring that \(d\) goes to 0, \(ad\) would also "become" 0. What we are left with is the dependence on \(x\), which we can definitely accept, because the sensitivity of a function changes as its inputs varies. Forgoing the \(d\) dependence is akin to "zooming in" on a point, we look at an arbitrarily small slice of \(x\) values around the point. Revisiting our definition in \Cref{derivative}, I hope it now makes more sense to the reader. Perhaps calling the derivative the sensitivity of a function \emph{at} any one input of the function is more appropriate.
+\begin{example}
+  We shall now use the formula in \Cref{derivative} to find the derivative of a quadratic function \(f(x)=ax^2+bx+c\):
+  \begin{align}
+    \lim_{h\to 0} \frac{f(x+h)-f(x)}{h} &= \lim_{h\to 0} \frac{2axh+ah^2+bh}{h} \nonumber \\
+                                        &= \lim_{h\to 0} 2ax+ah+b \nonumber \\
+                                        &= 2ax+b
+  \end{align}
+\end{example}
+
+
+A \emph{second} derivative is simply taking the derivative twice. More concretely, if \(\odv[2]{f(x)}{x}=h(x)\), then there is some \(g(x)\) such that \(\odv{f}{x}=g\) and \(\odv{g}{x}=h\). The notation is a little deceiving because I just claimed that \(\odv{}{x}\) is a whole, but it is the way it is. We can finally revisit the Poisson's equation. We can rewrite this into two equations:
+\begin{align}
+  \odv{V}{x} = f(x) \\
+  \odv{f}{x} = -\frac{\rho}{\epsilon_0} \label{fpoisson}
+\end{align}
+
+
+For now, \Cref{fpoisson} is not in its ideal form, namely we do not have \(\rho(x)\) defined properly.
