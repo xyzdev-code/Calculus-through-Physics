@@ -7,9 +7,9 @@ Finally, right before we begin on calculus proper, there are a few more equation
 \end{equation}
 
 
-I shall use \(\brc\) to indicate the separation vector between the two charges, so if \(\vec{r_1}\) is the position of \(q_1\) and \(\vec{r_2}\) is the one of \(q_2\), then \(\brc=\vec{r_1}-\vec{r_2}\). \(\hrc\) will indicate the separation vector having itself divided by its magnitude to obtain a basis vector, a process we call \emph{normalization}. \(\rc\) will indicate the magnitude of \(\brc\), or the \emph{distance} between the two charges. The constant \(\epsilon_0\) is called the \emph{permittivity of free space} which is around \(8.8542\times 10^{-12}\frac{\si{\coulomb}}{\si{\newton \cdot \metre^2}}\). You can verify the units cancel out correctly yourself. Due to the square in the denominator, laws like this are called \emph{inverse square laws}. For a set of charges, we can apply the \emph{superposition principle} to find the net force acting on any single one of them. Suppose we have several point charges \(q_1,q_2,\ldots,q_n\) and want to find the net force acting on \(q_1\). If we have \(F_2,\ldots,F_n\) being the individual forces exerted on \(q_1\) by \(q_2,\ldots,q_n\), then the net force on \(q_1\) will be:
+I shall use \(\brc\) to indicate the separation vector between the two charges, so if \(\vec{r_1}\) is the position of \(q_1\) and \(\vec{r_2}\) is the one of \(q_2\), then \(\brc=\vec{r_1}-\vec{r_2}\). \(\hrc\) will indicate the separation vector having itself divided by its magnitude to obtain a basis vector, a process we call \emph{normalization}. \(\rc\) will indicate the magnitude of \(\brc\), or the \emph{distance} between the two charges. The constant \(\epsilon_0\) is called the \emph{permittivity of free space} which is around \(8.8542\times 10^{-12}\frac{\si{\coulomb}}{\si{\newton \cdot \metre^2}}\). You can verify the units cancel out correctly yourself. Due to the square in the denominator, laws like this are called \emph{inverse square laws}. For a set of charges, we can apply the \emph{superposition principle} to find the net force acting on any single one of them. Suppose we have several point charges \(q_1,q_2,\ldots,q_n\) and want to find the net force acting on \(q_1\). If we have \(\vec{F_2},\ldots,\vec{F_n}\) being the individual forces exerted on \(q_1\) by \(q_2,\ldots,q_n\), then the net force on \(q_1\) will be:
 \begin{equation}
-  F = F_2 + F_3 + \ldots + F_n
+  \vec{F} = \vec{F_2} + \vec{F_3} + \ldots + \vec{F_n}
 \end{equation}
 
 
@@ -91,11 +91,15 @@ This segues perfectly into the critical intuition for derivatives. What if we co
 \end{example}
 
 
-A \emph{second} derivative is simply taking the derivative twice. More concretely, if \(\odv[2]{f(x)}{x}=h(x)\), then there is some \(g(x)\) such that \(\odv{f}{x}=g\) and \(\odv{g}{x}=h\). The notation is a little deceiving because I just claimed that \(\odv{}{x}\) is a whole, but it is the way it is. We can finally revisit the Poisson's equation. We can rewrite this into two equations:
+A \emph{second} derivative is simply taking the derivative twice. More concretely, if \(\odv[2]{f(x)}{x}=h(x)\), then there is some \(g(x)\) such that \(\odv{f}{x}=g\) and \(\odv{g}{x}=h\). The notation is a little deceiving because I just claimed that \(\odv{}{x}\) is a whole, but it is the way it is. We can finally revisit Poisson's equation. We can rewrite this into two equations
 \begin{align}
   \odv{V}{x} = f(x) \\
   \odv{f}{x} = -\frac{\rho}{\epsilon_0} \label{fpoisson}
 \end{align}
 
 
-For now, \Cref{fpoisson} is not in its ideal form, namely we do not have \(\rho(x)\) defined properly.
+For now, \Cref{fpoisson} is not in its ideal form, namely we do not have \(\rho(x)\) defined properly. Fortunately, we do have a relation between \(V\) and the other functions. If an electron accelerates across the gap, the electric potential energy lost is equal to the kinetic energy gained by virtue of conservation of energy, thus
+
+\begin{equation}
+  \frac{1}{2}mv^2=qV
+\end{equation}
