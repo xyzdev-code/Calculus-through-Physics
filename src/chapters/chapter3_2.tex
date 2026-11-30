@@ -103,3 +103,115 @@ For now, \Cref{fpoisson} is not in its ideal form, namely we do not have \(\rho(
 \begin{equation}
   \frac{1}{2}mv^2=qV
 \end{equation}
+
+
+If we make \(v(x)\) the subject
+
+\begin{equation}
+  v(x) = \sqrt{\frac{2qV(x)}{m}}
+\end{equation}
+
+
+Recall that the current is \emph{steady}, meaning the current has a constant magnitude and direction, therefore the density of the current \(\vec{I}\) should also stay constant. If the plate has an area of \(A\), and we treat the entire setup like a standard electrical wire. Firstly, current is defined as the charge per unit time passing a given point. Thus, for some \(\Delta Q\) amount of charge passing for some \(\Delta t\), the current is\footnote{I will be using the non-bolded and italic version of the letter to mean the \emph{magnitude} of a vector.} 
+
+\begin{equation}
+  I=\frac{\Delta Q}{\Delta t}
+\end{equation}
+
+
+The volume charge density for some volume \(\Delta V\) will be 
+\begin{equation}
+  \rho=\frac{\Delta Q}{\Delta V}
+\end{equation}
+
+
+For the purposes of this text, we will treat \(\Delta V\) as a piece of rectangular volume with two surfaces which has an area \(A\) that aligns with the two plates perfectly. This choice will allow us to simplify our calculations. It is valid because each electron is identical, starting with the same amount of kinetic energy and all originate from positions with \(0\si{\volt}\). As a result, each gain the same amount of kinetic energy if we were to assume width \(\Delta x\) of the box is small enough, that it approaches 0.
+
+The speed of a charge is some distance \(\Delta x\) over time
+\begin{equation}
+  v=\frac{\Delta x}{\Delta t}
+\end{equation}
+
+
+Combining the last three equations, we have the following
+
+
+\begin{align}
+  A\rho v &= \left(\frac{\Delta V}{\Delta x}\right)\left(\frac{\Delta Q}{\Delta V}\right)\left(\frac{\Delta x}{\Delta t}\right) \\
+          &= I \label{childcurrentrelation}
+\end{align}
+
+
+What a bombshell, because using \Cref{childcurrentrelation}, we can now rewrite \(\rho\) into something more useful, which is our initial problem
+
+
+\begin{align}
+  \odv[2]{V}{x} &= -\frac{\rho}{\epsilon_0} \nonumber \\
+                &= -\frac{I}{Av\epsilon_0} \nonumber \\
+                &= -\frac{I}{A\epsilon_0}\sqrt{\frac{m}{2qV}}
+\end{align}
+
+
+What is nice is that in the last equation, only \(V\) varies with \(x\), nothing else. We shall set \(\beta=-\frac{I}{A\epsilon_0}\sqrt{\frac{m}{2q}}\)
+
+\begin{equation}
+  \odv[2]{V}{x} = \beta V^{-1/2} \label{childsimplified}
+\end{equation}
+
+
+According to the Child-Langmuir's law\footnote{We are technically working backwards, the Child-Langmuir law is derived from these equations. But we are verifying that it is indeed correct through differentiation.}, \(V\) is actually
+
+\begin{equation}
+  V(x) = \left(\frac{9}{4}\beta\right)^{\frac{2}{3}}(x)^{\frac{4}{3}}
+\end{equation}
+
+
+We do know how to find \(\odv{V}{x}\) through \Cref{derivative}, and if we apply that formula twice, we should get the right-hand side of \Cref{childsimplified}. We can make our life easier by using the \textbf{constant multiple rule}:
+\begin{theorem}
+  The \textbf{constant multiple rule} states that if \(f(x)\) is a differentiable function and \(c\) is a constant, then
+  \begin{equation}
+    \odv{}{x}(cf(x)) = c\odv{}{x}(f(x))
+  \end{equation}
+\end{theorem}
+\begin{proof}
+  We begin by applying the formula in \Cref{derivative}, also commonly called \emph{first principles}
+  \begin{align}
+    \odv{}{x}(cf(x)) &= \lim_{h\to 0} \frac{cf(x+h)-cf(x)}{h} \nonumber \\
+                     &= c\lim_{h\to 0} \frac{f(x+h)-f(x)}{h} \nonumber \\
+                     &= c\odv{}{x}(f(x))
+  \end{align}
+\end{proof}
+
+
+Using this rule, we can simply find the derivative of \(x^{\frac{4}{3}}\) and then multiply the constant back. This will make our work much cleaner. Let us find the derivative of \(x^{\frac{4}{3}}\):
+
+\begin{align}
+  \odv{}{x}x^{\frac{4}{3}} = \lim_{h\to 0}\frac{(x+h)^{\frac{4}{3}}-x^{\frac{4}{3}}}{h}
+\end{align}
+
+
+Let \(a=(x+h)^{\frac{1}{3}}\) and \(b=x^{\frac{1}{3}}\)
+
+\begin{align}
+  \lim_{h\to 0}\frac{(x+h)^{\frac{4}{3}}-x^{\frac{4}{3}}}{h} &= \lim_{h\to 0} \frac{a^4-b^4}{h} \\
+                                                             &= \lim_{h\to 0} \frac{\left( a^3\right)^{\frac{4}{3}} - \left(b^3\right)^{\frac{4}{3}}}{h} \\
+\end{align}
+
+
+Furthermore, since as \(h\to 0\), \(x+h\to x\), which means, if you permit a slight leap of faith, \(a\to b\). Thus, \(h=(x+h)-x=a^3-b^3\) Hence, we can rewrite the above into
+\begin{align}
+  \lim_{h\to 0} \frac{\left( a^3\right)^{\frac{4}{3}} - \left(b^3\right)^{\frac{4}{3}}}{h} &= \lim_{a\to b} \frac{a^4-b^4}{a^3-b^3}
+\end{align}
+
+
+We will use the \emph{difference of two powers}, namely
+\begin{equation}
+  a^n - b^n = (a-b)\sum^{n-1}_{k=0}a^k b^{n-k-1}
+\end{equation}
+
+
+Notice that two \((a-b)\) cancel, we are left with
+
+\begin{align}
+  \lim_{h\to 0} \frac{\sum_{k_1=0}^{3}a^{k_1} b^{3-k_1}}{\sum_{k_2=0}^{2}a^{k_2} b^{2-k_2}}
+\end{align}
