@@ -213,5 +213,11 @@ We will use the \emph{difference of two powers}, namely
 Notice that two \((a-b)\) cancel, we are left with
 
 \begin{align}
-  \lim_{h\to 0} \frac{\sum_{k_1=0}^{3}a^{k_1} b^{3-k_1}}{\sum_{k_2=0}^{2}a^{k_2} b^{2-k_2}}
+  \lim_{a\to b} \frac{\sum_{k_1=0}^{3}a^{k_1} b^{3-k_1}}{\sum_{k_2=0}^{2}a^{k_2} b^{2-k_2}} &= \lim_{a\to b} \frac{b^3+ab^2+a^2b+a^3}{b^2+ab+a^2}\nonumber \\
+                                                                                            &= \frac{4b^3}{3b^2} \nonumber \\
+                                                                                            &= \frac{4}{3}b \nonumber \\
+                                                                                            &= \frac{4}{3}x^{\frac{1}{3}} \label{derivativefourthirds}
 \end{align}
+
+
+The astute among you may have noticed, I have substituted \(a\) as \(b\) in the third last step, but I did not attempt the same maneuver when confronted with \(h\to 0\) in the first step. This is because doing the latter gets us nowhere, we get a 0 in the denominator, the expression is \emph{indeterminate}. That is, the expression does not help us in any way; we cannot evaluate it. However, in the third last step of  \Cref{derivativefourthirds}, this replacement of \(a\) does help us, our expression can forgo the limit without any problems.
