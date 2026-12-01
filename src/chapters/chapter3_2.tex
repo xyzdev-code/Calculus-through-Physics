@@ -1,13 +1,13 @@
 \section{Introduction to derivatives}
 
 
-Finally, right before we begin on calculus proper, there are a few more equations you will need to know. The \emph{electric force} on a charge \(q_1\) between two charges \(q_1\) and \(q_2\) is\footnote{Why does this law hold though? Well, it is derived from experiments.}:
+Finally, right before we begin on calculus proper, there are a few more equations you will need to know. The \emph{electric force} on a charge \(q_1\) between two charges \(q_1\) and \(q_2\) is\footnote{Why does this law hold though? Well, it is derived from experiments.}
 \begin{equation}
   \vec{F} = \frac{1}{4\pi \epsilon_0}\frac{q_1 q_2}{\rc^2}\hrc 
 \end{equation}
 
 
-I shall use \(\brc\) to indicate the separation vector between the two charges, so if \(\vec{r_1}\) is the position of \(q_1\) and \(\vec{r_2}\) is the one of \(q_2\), then \(\brc=\vec{r_1}-\vec{r_2}\). \(\hrc\) will indicate the separation vector having itself divided by its magnitude to obtain a basis vector, a process we call \emph{normalization}. \(\rc\) will indicate the magnitude of \(\brc\), or the \emph{distance} between the two charges. The constant \(\epsilon_0\) is called the \emph{permittivity of free space} which is around \(8.8542\times 10^{-12}\frac{\si{\coulomb}}{\si{\newton \cdot \metre^2}}\). You can verify the units cancel out correctly yourself. Due to the square in the denominator, laws like this are called \emph{inverse square laws}. For a set of charges, we can apply the \emph{superposition principle} to find the net force acting on any single one of them. Suppose we have several point charges \(q_1,q_2,\ldots,q_n\) and want to find the net force acting on \(q_1\). If we have \(\vec{F_2},\ldots,\vec{F_n}\) being the individual forces exerted on \(q_1\) by \(q_2,\ldots,q_n\), then the net force on \(q_1\) will be:
+I shall use \(\brc\) to indicate the separation vector between the two charges, so if \(\vec{r_1}\) is the position of \(q_1\) and \(\vec{r_2}\) is the one of \(q_2\), then \(\brc=\vec{r_1}-\vec{r_2}\). \(\hrc\) will indicate the separation vector having itself divided by its magnitude to obtain a basis vector, a process we call \emph{normalization}. \(\rc\) will indicate the magnitude of \(\brc\), or the \emph{distance} between the two charges. The constant \(\epsilon_0\) is called the \emph{permittivity of free space} which is around \(8.8542\times 10^{-12}\frac{\si{\coulomb}}{\si{\newton \cdot \metre^2}}\). You can verify the units cancel out correctly yourself. Due to the square in the denominator, laws like this are called \emph{inverse square laws}. For a set of charges, we can apply the \emph{superposition principle} to find the net force acting on any single one of them. Suppose we have several point charges \(q_1,q_2,\ldots,q_n\) and want to find the net force acting on \(q_1\). If we have \(\vec{F_2},\ldots,\vec{F_n}\) being the individual forces exerted on \(q_1\) by \(q_2,\ldots,q_n\), then the net force on \(q_1\) will be
 \begin{equation}
   \vec{F} = \vec{F_2} + \vec{F_3} + \ldots + \vec{F_n}
 \end{equation}
@@ -42,7 +42,7 @@ Imagine two parallel metal plates separated by a gap of vacuum with a distance \
 \end{figure}
 
 
-We will let \(V(x)\) be the potential at any point along the axis, therefore \(V(0)=0\) and \(V(d)=V_0\). \(v(x)\) shall be the velocity of the electron at some \(x\). Lastly, we will define \emph{volume charge density}, which is simply the amount of electric charge per unit volume, as \(\rho(x)\). From the \textbf{Poisson's equation} (which we will delve into in depth much later), we will now take the following statement as fact\footnote{Technically, this is a simplification of the full Poisson's equation, which is \(\nabla^2 V=-\frac{\rho}{\epsilon_0}\).}:
+We will let \(V(x)\) be the potential at any point along the axis, therefore \(V(0)=0\) and \(V(d)=V_0\). \(v(x)\) shall be the velocity of the electron at some \(x\). Lastly, we will define \emph{volume charge density}, which is simply the amount of electric charge per unit volume, as \(\rho(x)\). From the \textbf{Poisson's equation} (which we will delve into in depth much later), we will now take the following statement as fact\footnote{Technically, this is a simplification of the full Poisson's equation, which is \(\nabla^2 V=-\frac{\rho}{\epsilon_0}\).}
 \begin{equation}
   \odv[2]{V}{x} = -\frac{\rho}{\epsilon_0}
 \end{equation}
@@ -50,25 +50,25 @@ We will let \(V(x)\) be the potential at any point along the axis, therefore \(V
 
 Do you see it? Yes, we have seen the mighty \textbf{derivative} in action. The \(\odv{}{x}\) symbol, well technically what you saw is called the \emph{second derivative}, which is basically taking the derivative twice. Of course, what is a derivative? I shall present the definition below:
 \begin{definition}
-  The \textbf{derivative} quantifies the sensitivity of the change of a function's output with respect to its inputs. For a \emph{differentiable} function (a function that has a derivative) \(f(x)\), its derivative at some \(x\) is:
+  The \textbf{derivative} quantifies the sensitivity of the change of a function's output with respect to its inputs. For a \emph{differentiable} function (a function that has a derivative) \(f(x)\), its derivative at some \(x\) is
   \begin{equation}
     \odv{}{x}f(x) = \lim_{h\to 0}\frac{f(x+h)-f(x)}{h} \label{derivative}
   \end{equation}
 \end{definition}
 
 
-Getting the notation out of the way, \(\odv{}{x}\) is a \emph{whole}, you would treat it as one object, it is importantly not a \emph{fraction} with d in its numerator and d\(x\) in its denominator. To save some strokes, we can also write \Cref{derivative} as \(\odv{f}{x}\). Even with the definition, the derivative may still seem elusive. For example, what is \(\lim_{h\to 0}\)? For now, we will say this means that \(h\) \emph{approaches} 0; \(h\) becomes so small, getting arbitrarily close to 0 but does not equal 0 itself. But why do we need \(h\) to satisfy this condition?\footnote{The following explanation is in no way rigorous, but it is to motivate the limit used. The rigorous explanation is the \emph{epsilon-delta definition}.} Because the sensitivity of a function may change as its inputs vary, but the function's sensitivity does not vary if we zoom in on any point sufficiently. Sensitivity in our case refers to the ratio of the change of a function's output to the change of the function's input.
+Getting the notation out of the way, \(\odv{}{x}\) is a \emph{whole}, you would treat it as one object, it is importantly not a \emph{fraction} with d in its numerator and d\(x\) in its denominator. To save some strokes, we can also write \Cref{derivative} as \(\odv{f}{x}\) or \(f'(x)\). Even with the definition, the derivative may still seem elusive. For example, what is \(\lim_{h\to 0}\)? For now, we will say this means that \(h\) \emph{approaches} 0; \(h\) becomes so small, getting arbitrarily close to 0 but does not equal 0 itself. But why do we need \(h\) to satisfy this condition?\footnote{The following explanation is in no way rigorous, but it is to motivate the limit used. The rigorous explanation is the \emph{epsilon-delta definition}.} Because the sensitivity of a function may change as its inputs vary, but the function's sensitivity does not vary if we zoom in on any point sufficiently. Sensitivity in our case refers to the ratio of the change of a function's output to the change of the function's input.
 
 
 \begin{example}
-  Linear functions have the same sensitivity throughout. For a linear function \(f(x)=mx+c\), if we took the ratio of the change in output to some change in input:
+  Linear functions have the same sensitivity throughout. For a linear function \(f(x)=mx+c\), if we took the ratio of the change in output to some change in input
   \begin{align*}
     \frac{f(x+a)-f(x)}{x+a-x} &= \frac{m(x+a)+c-mx-c}{a} \\
                           &= m
   \end{align*}
 \end{example}
 \begin{example}
-  Quadratic functions \(f(x)=ax^2+bx+c\), however, do not have the above property:
+  Quadratic functions \(f(x)=ax^2+bx+c\), however, do not have the above property
   \begin{align*}
     \frac{f(x+d)-f(x)}{d} &= \frac{a(x+d)^2+b(x+d)-ax^2-bx}{d} \\
                           &= \frac{2axd+ad^2+bd}{d} \\
@@ -86,7 +86,7 @@ This segues perfectly into the critical intuition for derivatives. What if we co
   \begin{align}
     \lim_{h\to 0} \frac{f(x+h)-f(x)}{h} &= \lim_{h\to 0} \frac{2axh+ah^2+bh}{h} \nonumber \\
                                         &= \lim_{h\to 0} 2ax+ah+b \nonumber \\
-                                        &= 2ax+b
+                                        &= 2ax+b \label{derivativeofxsquared}
   \end{align}
 \end{example}
 
@@ -162,7 +162,7 @@ What is nice is that in the last equation, only \(V\) varies with \(x\), nothing
 According to the Child-Langmuir's law\footnote{We are technically working backwards, the Child-Langmuir law is derived from these equations. But we are verifying that it is indeed correct through differentiation.}, \(V\) is actually
 
 \begin{equation}
-  V(x) = \left(\frac{9}{4}\beta\right)^{\frac{2}{3}}(x)^{\frac{4}{3}}
+  V(x) = \left(\frac{9}{4}\beta\right)^{\frac{2}{3}}(x)^{\frac{4}{3}} \label{childlangmuirlaw}
 \end{equation}
 
 
@@ -220,4 +220,77 @@ Notice that two \((a-b)\) cancel, we are left with
 \end{align}
 
 
-The astute among you may have noticed, I have substituted \(a\) as \(b\) in the third last step, but I did not attempt the same maneuver when confronted with \(h\to 0\) in the first step. This is because doing the latter gets us nowhere, we get a 0 in the denominator, the expression is \emph{indeterminate}. That is, the expression does not help us in any way; we cannot evaluate it. However, in the third last step of  \Cref{derivativefourthirds}, this replacement of \(a\) does help us, our expression can forgo the limit without any problems.
+The astute among you may have noticed, I have substituted \(a\) as \(b\) in the third last step, but I did not attempt the same maneuver when confronted with \(h\to 0\) in the first step. This is because doing the latter gets us nowhere, we get a 0 in the denominator, the expression is \emph{indeterminate}. That is, we cannot evaluate it. However, in the third last step of  \Cref{derivativefourthirds}, this replacement of \(a\) does help us, our expression can forgo the limit without any problems. If we multiply the constant back, we have
+\begin{equation}
+  \odv{V}{x} = \left(\frac{9}{4}\beta \right)^{\frac{2}{3}}\left(\frac{4}{3} \right)x^{\frac{1}{3}}
+\end{equation}
+
+
+\emph{Fantastic}. Not quite though. We still have to find the derivative of this monstrosity to arrive at \(\odv[2]{V}{x}\). I will leave this as an exercise for the reader. The answer to that is
+
+\begin{align}
+  \odv[2]{V}{x} &= \left(\frac{9}{4}\beta \right)^{\frac{2}{3}}\left(\frac{4}{3}\right)\left(\frac{1}{3}\right)x^{-\frac{2}{3}} \nonumber \\
+                &= \left(\frac{4\beta^2}{9x^2}\right)^{\frac{1}{3}} \nonumber \\
+                &= \beta\left(\frac{4}{9\beta x^2}\right)^{\frac{1}{3}} \nonumber \\
+                &= \beta\left(\left(\frac{9}{4}\beta\right)^{\frac{2}{3}}x^{\frac{4}{3}}\right)^{-\frac{1}{2}}
+\end{align}
+
+
+Using \Cref{childlangmuirlaw}, this is exactly
+
+
+\begin{equation}
+  \odv[2]{V}{x} = \beta V^{-\frac{1}{2}}
+\end{equation}
+
+
+The original equation we had. Through some manipulation of this equation, we can also get
+
+\begin{equation}
+  I=KV_0^{\frac{3}{2}}
+\end{equation}
+
+
+Looks familiar? This resembles \textbf{Ohm's law}, which states that the current in a conductor is \emph{directly proportional} to the voltage between two points. However, in this case, the relation is not proportional at all. This is an example of a \emph{non-ohmic} device. This is an idealized \emph{vacuum diode}.
+
+
+I will spend the remaining part of the section to build a more graphical and geometrical intuition for derivatives. We shall focus on a simple one, \(f(x)=x^2\). According to \Cref{derivativeofxsquared}, the derivative is \(2x\). Apart from bashing the formula, we can also use a geometric argument to derive the same result. The function \(f\) is analogous to asking what is the area of a square with side lengths \(x\). The derivative is the same as asking, what is the new area, if the side lengths increase by some tiny \(\dd x\). 
+
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \def\x{4}
+    \def\dx{1.2}
+    \fill[blue!20] (0,0) rectangle (\x,\x);
+    \draw[thick] (0,0) rectangle (\x,\x);
+    \node at (\x/2, \x/2) {$x^2$};
+    \fill[green!15] (\x,0) rectangle (\x+\dx,\x);
+    \draw[thick] (\x,0) rectangle (\x+\dx,\x);
+    \node at (\x+\dx/2, \x/2) {$x\dd x$};
+    \fill[green!15] (0,\x) rectangle (\x,\x+\dx);
+    \draw[thick] (0,\x) rectangle (\x,\x+\dx);
+    \node at (\x/2, \x+\dx/2) {$x\dd x$};
+    \fill[red!15] (\x,\x) rectangle (\x+\dx,\x+\dx);
+    \draw[thick] (\x,\x) rectangle (\x+\dx,\x+\dx);
+    \node at (\x+\dx/2, \x+\dx/2) {\small $\dd x^2$};
+\end{tikzpicture} 
+  \caption{Square with side lengths \(x+\dd x\).}
+\end{figure}
+
+
+Granted, the \(\dd x\) in the figure is extremely large, the idea is that it should also tend to 0. The real question though, is what is this increase in area over the increase in length. For the increase in area, call it \(\dd f\). We thus can represent this ratio as
+\begin{align}
+  \dd f &= 2x\dd x+\dd x^2 \\
+  \odv{f}{x} &= 2x + \dd x
+\end{align}
+
+
+Since \(\dd x\) tends to 0, it is actually perfectly valid to kick out the \(\dd x\) term, leaving us with
+\begin{equation}
+  \odv{f}{x} = 2x
+\end{equation}
+
+
+
+While this is quite hand-wavy, we do get our expected result.  
