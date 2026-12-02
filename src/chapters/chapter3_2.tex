@@ -254,7 +254,7 @@ The original equation we had. Through some manipulation of this equation, we can
 Looks familiar? This resembles \textbf{Ohm's law}, which states that the current in a conductor is \emph{directly proportional} to the voltage between two points. However, in this case, the relation is not proportional at all. This is an example of a \emph{non-ohmic} device. This is an idealized \emph{vacuum diode}.
 
 
-I will spend the remaining part of the section to build a more graphical and geometrical intuition for derivatives. We shall focus on a simple one, \(f(x)=x^2\). According to \Cref{derivativeofxsquared}, the derivative is \(2x\). Apart from bashing the formula, we can also use a geometric argument to derive the same result. The function \(f\) is analogous to asking what is the area of a square with side lengths \(x\). The derivative is the same as asking, what is the new area, if the side lengths increase by some tiny \(\dd x\). 
+Next, I will build a more graphical and geometrical intuition for derivatives. We shall focus on a simple one, \(f(x)=x^2\). According to \Cref{derivativeofxsquared}, the derivative is \(2x\). Apart from bashing the formula, we can also use a geometric argument to derive the same result. The function \(f\) is analogous to asking what is the area of a square with side lengths \(x\). The derivative is the same as asking, what is the new area, if the side lengths increase by some tiny \(\dd x\). 
 
 
 \begin{figure}[H]
@@ -293,4 +293,54 @@ Since \(\dd x\) tends to 0, it is actually perfectly valid to kick out the \(\dd
 
 
 
-While this is quite hand-wavy, we do get our expected result.  
+While this is quite hand-wavy, we do get our expected result. On a graph, the idea is similar.
+
+\begin{figure}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[xlabel=\(x\), ylabel=\(y\), axis lines=left]
+      \addplot[mark=none, color=blue]{x^2};
+      \addplot[mark=none, color=blue]{4*x-4};
+    \end{axis}
+  \end{tikzpicture} 
+  \caption{Graph of \(y=x^2\) and its tangent at \(x=2\).}
+\end{figure}
+
+
+The sensitivity of a function at a point is actually the gradient of the tangent line at the point. Remember the definition for sensitivity, increase of \(f\) over \(h\). That is just rise over run, the \emph{gradient formula}. It stands to reason that if \(h\) is small enough, this gives us the gradient "at that point".\footnote{It is technically not possible to find the gradient of a point, the change in input is 0, it would be dividing by 0.} One reason this works is because we can approximate, if \(h\) is small enough, the function as linear around some point. As we make \(h\) smaller and smaller, the error in this approximation which also become smaller and smaller, and in the limiting case, reach 0. Again, a concrete proof of this will need to wait for the chapter on limits.
+
+
+Lastly, we will end this section off with a curious observation some of you may have. Take a look at table \Cref{somepowerderivatives}.
+
+
+
+\begin{figure}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.6} 
+  \begin{tabularx}{0.4\linewidth}{>{\centering\arraybackslash}X >{\centering\arraybackslash}X}
+    \toprule
+    \(f\) & \(\odv{f}{x}\) \\ 
+    \midrule
+    \(x^0\) & \(0x^0\) \\
+    \(x^2\) & \(2x^1\) \\
+    \(x^{\frac{4}{3}}\) & \(\dfrac{4}{3}x^{\frac{1}{3}}\) \\
+    \bottomrule
+  \end{tabularx}
+  \label{somepowerderivatives}
+  \caption{Some functions and their derivatives.}
+\end{figure}
+
+
+
+Do you see a pattern in \Cref{somepowerderivatives}? The derivative of some power \(x\) is simply bringing down the power to a coefficient and subtract 1 from the power. This is actually the \textbf{power rule} for differentiation.
+\begin{theorem}
+  The \textbf{power rule} states that the derivatives of functions in the form of \(f(x)=x^r\) where \(r\) is a real number is
+  \begin{equation}
+    \odv{}{x}x^r=rx^{r-1}
+  \end{equation}
+\end{theorem}
+
+
+\begin{problem}[1]
+  \textit{(Power rule)} Using a similar approach to finding the derivative of \(x^{\frac{4}{3}}\), prove the power rule for rational powers in the form of \(\frac{a}{b}\).
+\end{problem}

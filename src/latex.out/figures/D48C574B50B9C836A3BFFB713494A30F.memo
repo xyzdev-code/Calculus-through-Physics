@@ -1,5 +1,0 @@
-\mmzMemo 
-\global \mmzContextExtra {}%
-%
-\mmzSource 
-\begin {tikzpicture} \def \x {4} \def \dx {1.2} \fill [blue] (0,0) rectangle (\x ,\x ); \draw [thick] (0,0) rectangle (\x ,\x ); \node at (\x /2, \x /2) {\Large $x^2$}; \fill [green!15] (\x ,0) rectangle (\x +\dd x,\x ); \draw [thick] (\x ,0) rectangle (\x +\dd x,\x ); \node at (\x +\dx /2, \x /2) {$x\,dx$}; \fill [green!15] (0,\x ) rectangle (\x ,\x +\dd x); \draw [thick] (0,\x ) rectangle (\x ,\x +\dd x); \node at (\x /2, \x +\dx /2) {$x\,dx$}; \fill [red!15] (\x ,\x ) rectangle (\x +\dd x,\x +\dddx ); \draw [thick] (\x ,\x ) rectangle (\x +\dd x,\x +\dd x); \node at (\x +\dx /2, \x +\dx /2) {\small $dx^2$}; \draw (0,-0.4) -- (\x ,-0.4) node[midway, fill=white, inner sep=2pt] {$x$}; \draw (\x ,-0.4) -- (\x +\dx ,-0.4) node[midway, fill=white, inner sep=2pt] {$\dd x$}; \draw (-0.4,0) -- (-0.4,\x ) node[midway, fill=white, inner sep=2pt] {$x$}; \draw (-0.4,\x ) -- (-0.4,\x +\dx ) node[midway, fill=white, inner sep=2pt] {$\dd x$}; \end {tikzpicture}

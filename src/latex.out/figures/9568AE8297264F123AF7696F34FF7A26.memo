@@ -1,5 +1,0 @@
-\mmzMemo 
-\global \mmzContextExtra {}%
-%
-\mmzSource 
-\begin {tikzpicture} \def \x {4} \def \dx {1.2} \fill [blue!20] (0,0) rectangle (\x ,\x ); \draw [thick] (0,0) rectangle (\x ,\x ); \node at (\x /2, \x /2) {\Large $x^2$}; \fill [green!15] (\x ,0) rectangle (\x +\dx ,\x ); \draw [thick] (\x ,0) rectangle (\x +\dx ,\x ); \node at (\x +\dx /2, \x /2) {$x\,dx$}; \fill [green!15] (0,\x ) rectangle (\x ,\x +\dx ); \draw [thick] (0,\x ) rectangle (\x ,\x +\dx ); \node at (\x /2, \x +\dx /2) {$x\,dx$}; \fill [red!15] (\x ,\x ) rectangle (\x +\dx ,\x +\dx ); \draw [thick] (\x ,\x ) rectangle (\x +\dx ,\x +\dx ); \node at (\x +\dx /2, \x +\dx /2) {\small $dx^2$}; \end {tikzpicture}
