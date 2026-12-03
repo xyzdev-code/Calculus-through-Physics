@@ -50,7 +50,7 @@ We will let \(V(x)\) be the potential at any point along the axis, therefore \(V
 
 Do you see it? Yes, we have seen the mighty \textbf{derivative} in action. The \(\odv{}{x}\) symbol, well technically what you saw is called the \emph{second derivative}, which is basically taking the derivative twice. Of course, what is a derivative? I shall present the definition below:
 \begin{definition}
-  The \textbf{derivative} quantifies the sensitivity of the change of a function's output with respect to its inputs. For a \emph{differentiable} function (a function that has a derivative) \(f(x)\), its derivative at some \(x\) is
+  The \textbf{derivative} quantifies the sensitivity of the change of a function's output with respect to its inputs. For a \emph{differentiable} function (a function that has a derivative) \(f(x)\), its derivative with respect to \(x\) at some \(x\) is
   \begin{equation}
     \odv{}{x}f(x) = \lim_{h\to 0}\frac{f(x+h)-f(x)}{h} \label{derivative}
   \end{equation}
@@ -244,7 +244,7 @@ Using \Cref{childlangmuirlaw}, this is exactly
 \end{equation}
 
 
-The original equation we had. Through some manipulation of this equation, we can also get
+The original equation we had. Through some manipulation of this equation (see \Cref{childfindk}), we can also get
 
 \begin{equation}
   I=KV_0^{\frac{3}{2}}
@@ -343,4 +343,42 @@ Do you see a pattern in \Cref{somepowerderivatives}? The derivative of some powe
 
 \begin{problem}[1]
   \textit{(Power rule)} Using a similar approach to finding the derivative of \(x^{\frac{4}{3}}\), prove the power rule for rational powers in the form of \(\frac{a}{b}\).
+\end{problem}
+\begin{problem}[1]
+  Find the derivative of the following w.r.t (with respect to) \(x\):
+  \begin{enumerate}[label=\alph*)]
+    \item{\(\pi x^2\)}
+    \item{\(6x^3+bx^2\)}
+    \item{\(-\e x^{-1}\)}
+    \item{\(x^{-\frac{7}{2}}\)}
+    \item{\(x^{\e}\)}
+    \item{\(x^{-\pi}\)}
+  \end{enumerate}
+\end{problem}
+\begin{problem}[1]
+  \textit{(Tangent line equation)} Show that the line tangent to a curve \(y=f(x)\) at \(x=a\) is:
+  \begin{equation}
+    y = f'(a)(x-a) + f(a)
+  \end{equation}
+\end{problem}
+\begin{problem}[2]
+  Find the derivative of \(2^x\) w.r.t \(x\). It is given that:
+  \begin{equation}
+    \lim_{h\to 0} \frac{a^h-1}{h} = \ln(a)
+  \end{equation}
+
+
+  Then, find the derivative of \(e^x\). What do you notice about the derivative?
+\end{problem}
+\begin{problem}[2]
+  Find \(V_0\) and make \(\beta\) the subject of the equation. Equate it to the definition of \(\beta\) to solve for \(K\). Verify that you get the correct power for \(V_0\). What are the units for \(K\)? \label{childfindk}
+\end{problem}
+\begin{problem}[2]
+  8 equal charges \(q\) are situated at the corners of a regular 8-sided polygon with radius \(r\). What is the net force on a test charge \(Q\) at the center? Suppose the charge that lied on the \(x\)-axis at \(x=r\) is removed. What is the resultant force on \(Q\)? Try to use the symmetry of the set-up. Does removing the charge at \(x=r\) result in the same force on \(Q\) as adding one \(-q\) to \(x=-r\)?
+\end{problem}
+\begin{problem}[2]
+  Suppose two charges \(q_1,q_2\) lie on the \(x\)-axis at \(x=-d\) and \(x=d\) respectively. What is the force on a test charge \(Q\) a distance \(z\) above the midpoint of the two charges.
+\end{problem}
+\begin{problem}[2]
+  Can you make a geometrical argument for finding the derivative of \(x^3\)?
 \end{problem}

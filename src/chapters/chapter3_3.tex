@@ -1,0 +1,29 @@
+\section{Sinusoidal derivatives}
+
+
+We shall focus on a different equation in electrostatics. If \(\vec{E}(x)\) is the electric field, then\footnote{This is also technically a simplification, the original equation is \(\vec{E}=-\nabla V\).}:
+\begin{equation}
+  \vec{E} = -\odv{V}{x}
+\end{equation}
+
+
+This can be derived in the following manner. We know that \(\vec{F}=q\vec{E}\) and \(U=q\vec{E}\). Consider a charge \(q\) moving some distance \(\dd x\) along the \(x\)-axis in some \(\vec{E}\). The work done on the charge by the electric field is
+\begin{equation}
+  \dd W = q\vec{E}\dd x
+\end{equation}
+
+
+We can think that the field stores the potential energy. When the field does work on the charge, it loses some of its potential energy to be able to do work on the charge, hence\footnote{The reason \(\dd U\) is negative is it is the \emph{change} in potential energy.}
+\begin{equation}
+  \dd W = -\dd U
+\end{equation}
+
+
+Using our equation for \(U\), since we are talking about a tiny change \(\dd U\), we also rewrite \(qV\) into \(q\dd V\). Therefore
+\begin{align}
+  -q\dd V &= q\vec{E}\dd x \\
+  \vec{E} &= -\odv{V}{x}
+\end{align}
+
+
+It turns out that finding \(V\) for a variety of problems directly is very hard. Without \(V\), we are also unable to determine other things, like the electric field, which allows us to predict the behavior of a given system. Fear not, however, because it is easy to find the \emph{separable solutions}, which are commonly sinusoidal. More rigorously, we generally are able to assemble an infinite ensemble of sinusoidal solutions that individually, satisfy the problem statement. In electrostatics, that problem is generally Poisson's equation. Suppose we have two solutions \(V_1\) and \(V_2\). 
