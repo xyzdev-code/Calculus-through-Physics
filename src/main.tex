@@ -3,7 +3,7 @@
 \usepackage[none]{hyphenat}
 \usepackage[english]{babel}
 \usepackage[T1]{fontenc}
-\usepackage{pgfplots, fancyhdr, lipsum, gensymb, enumitem, graphicx, pdfpages, xltabular, xparse, sagetex, amssymb, float, mathtools, siunitx, physics, contour, mathrsfs, booktabs}
+\usepackage{pgfplots, fancyhdr, lipsum, gensymb, enumitem, graphicx, pdfpages, xltabular, xparse, sagetex, amssymb, float, mathtools, siunitx, physics, contour, mathrsfs, booktabs, etoolbox}
 \usepackage[upright=true]{derivative}
 \usepackage[T1]{fontenc}
 \usepackage{perpage}
@@ -18,7 +18,7 @@
 \newcommand{\ihat}{\boldsymbol{\hat{\textbf{\i}}}}
 \newcommand{\jhat}{\boldsymbol{\hat{\textbf{\j}}}}
 \newcommand{\khat}{\boldsymbol{\hat{\textbf{k}}}}
-\usetikzlibrary{calc, pgfplots.fillbetween, angles, quotes, babel, decorations.markings,intersections}
+\usetikzlibrary{calc, pgfplots.fillbetween, angles, quotes, babel, positioning, scopes, arrows, decorations.markings,intersections}
 \newcommand{\MarkRightAngle}[4][.2cm]% #1=size (optional), #2-#4 three points: \angle #2#3#4
 {\coordinate (tempa) at ($(#3)!#1!(#2)$);
  \coordinate (tempb) at ($(#3)!#1!(#4)$);
@@ -31,7 +31,6 @@
 \makeatletter
 \@removefromreset{footnote}{chapter}
 \makeatother
-\usetikzlibrary{positioning, angles, scopes, arrows}
 \usepackage{zref-clever}
 \zcsetup{cap, abbrev}
 \zcRefTypeSetup{problem}{

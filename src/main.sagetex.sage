@@ -3,11 +3,19 @@
 import sagetex
 _st_ = sagetex.SageTeXProcessor('main', version='2022/08/21 v3.6.1', version_check=True)
 try:
- _st_.current_tex_line = 56
+ _st_.current_tex_line = 78
  _st_.commandline(0, r"""
-  sage: f(x)=sin(x)/x
+  sage: f(x) = (cos(x)-1)/x
   sage: f.limit(x=0)
 """, globals(), locals(), True)
 except:
- _st_.goboom(59)
+ _st_.goboom(81)
+try:
+ _st_.current_tex_line = 85
+ _st_.commandline(1, r"""
+  sage: f(x) = sin(x)/x
+  sage: f.limit(x=0)
+""", globals(), locals(), True)
+except:
+ _st_.goboom(88)
 _st_.endofdoc()

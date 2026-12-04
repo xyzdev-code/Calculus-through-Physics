@@ -1,0 +1,5 @@
+\mmzMemo 
+\global \mmzContextExtra {}%
+%
+\mmzSource 
+\begin {tikzpicture}[scale=4] \coordinate (x) at (0.15, 0); \coordinate (O) at (0,0); \coordinate (p) at (0.10607, 0.10607); \coordinate (r) at (0.075, 0.12990); \draw (0,0) circle [radius=1cm]; \node [circle, fill=black, inner sep=1.5pt] at (0,0) {}; \draw [black] (0,0) node[below left] {\(O\)}; \draw [->,thick] (-1.5,0)--(1.5,0) node[right]{$x$}; \draw [->,thick] (0,-1.5)--(0,1.5) node[above]{$y$}; \node [circle, fill=black, inner sep=1.5pt] at (0.5,0.86603) {}; \draw [black] (0.5,0.86603) node[above right] {\(R\)}; \node [circle, fill=black, inner sep=1.5pt] at (0.70711,0.70711) {}; \draw [black] (0.70711,0.70711) node[above right] {\(P\)}; \draw (0,0) -- (0.70711,0.70711); \draw (0,0) -- (0.5,0.86603); \draw (0.70711, 0.70711) -- (0.70711,0); \draw (0.5, 0.86603) -- (0.5,0); \pic [draw,pic text={${\small x}$}, angle eccentricity=1.5] {angle = x--O--p}; \pic [draw,pic text={$\dd x$}, angle eccentricity=1.5] {angle = p--O--r}; \end {tikzpicture}

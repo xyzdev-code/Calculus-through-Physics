@@ -6,4 +6,10 @@
 \lstinputlisting[firstline=4,lastline=4,firstnumber=2,style=SageInput]{main.sagetex.scmd}
 \lstinputlisting[firstline=5,lastline=5,firstnumber=3,style=SageInput]{main.sagetex.scmd}
 \vspace{\sagecommandlineskip}}{}{}{}{}}
-%2ab99cf71e5895f3d3dd93b80306dbc5% md5sum of corresponding .sage file (minus "goboom", "current_tex_line", and pause/unpause lines)
+\newlabel{@sagecmdline1}{{%
+\vspace{\sagecommandlineskip}
+\lstinputlisting[firstline=6,lastline=6,firstnumber=4,style=SageInput]{main.sagetex.scmd}
+\lstinputlisting[firstline=7,lastline=7,firstnumber=5,style=SageInput]{main.sagetex.scmd}
+\lstinputlisting[firstline=8,lastline=8,firstnumber=6,style=SageInput]{main.sagetex.scmd}
+\vspace{\sagecommandlineskip}}{}{}{}{}}
+%40918fe3c88955915f3738b3312e09de% md5sum of corresponding .sage file (minus "goboom", "current_tex_line", and pause/unpause lines)

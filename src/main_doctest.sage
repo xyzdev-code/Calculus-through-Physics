@@ -7,9 +7,14 @@ doctest this file with "sage -t main_doctest.sage".
 It is always safe to delete this file; it is not used in typesetting your
 document.
 
-Sage commandline, line 56::
+Sage commandline, line 78::
 
-  sage: f(x)=sin(x)/x
+  sage: f(x) = (cos(x)-1)/x
+  sage: f.limit(x=0)
+
+Sage commandline, line 85::
+
+  sage: f(x) = sin(x)/x
   sage: f.limit(x=0)
 
 """

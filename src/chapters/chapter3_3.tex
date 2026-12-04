@@ -1,4 +1,4 @@
-\section{Sinusoidal derivatives}
+\section{Trigonometric derivatives}
 
 
 We shall focus on a different equation in electrostatics. If \(\vec{E}(x)\) is the electric field, then\footnote{This is also technically a simplification, the original equation is \(\vec{E}=-\nabla V\).}:
@@ -26,4 +26,130 @@ Using our equation for \(U\), since we are talking about a tiny change \(\dd U\)
 \end{align}
 
 
-It turns out that finding \(V\) for a variety of problems directly is very hard. Without \(V\), we are also unable to determine other things, like the electric field, which allows us to predict the behavior of a given system. Fear not, however, because it is easy to find the \emph{separable solutions}, which are commonly sinusoidal. More rigorously, we generally are able to assemble an infinite ensemble of sinusoidal solutions that individually, satisfy the problem statement. In electrostatics, that problem is generally Poisson's equation. Suppose we have two solutions \(V_1\) and \(V_2\). 
+It turns out that finding \(V\) for a variety of problems directly is very hard. Without \(V\), we are also unable to determine other things, like the electric field, which allows us to predict the behavior of a given system. Fear not, however, because it is easy to find the \emph{separable solutions}, which are commonly sinusoidal. More rigorously, we generally are able to assemble an infinite ensemble of sinusoidal solutions that individually, satisfy the problem statement. In electrostatics, that problem is generally Poisson's equation. Suppose we have two solutions \(V_1\) and \(V_2\) that satisfies Poisson's equation. 
+\begin{align}
+  \odv[2]{V_1}{x} &= -\frac{\rho}{\epsilon_0} \\
+  \odv[2]{V_2}{x} &= -\frac{\rho}{\epsilon_0} \\
+\end{align}
+
+
+The derivative is what we call an \emph{operator} that maps functions to other functions. It is \emph{linear}, which is going to come in very handy.
+\begin{proposition}
+  Using \Cref{linearfuncdef}, the derivative satisfies the second requisite due to the constant multiple rule. Also, notice that for two differentiable functions \(f(x)\) and \(g(x)\):
+  \begin{align*}
+    \odv{}{x}(f(x)+g(x)) &= \lim_{h\to 0} \frac{f(x+h)+g(x+h)-f(x)-g(x)}{h} \\
+                         &= \lim_{h\to 0} \frac{f(x+h)-f(x)}{h} + \lim_{h\to 0} \frac{g(x+h)-g(x)}{h} \\
+                         &= \odv{}{x}(f(x)) + \odv{}{x}(g(x))
+  \end{align*}
+
+
+  Thus, the derivative is linear. This is sometimes called the \textbf{sum rule} or the \textbf{difference rule} depending on the sign. The reader should also prove that the composition of derivatives is linear, in other words \(\odv[n]{}{x}\) is linear.\footnote{Assuming the \(n\)-th derivative exists.}
+\end{proposition}
+
+
+This enables us to combine the two solutions \(V_1\) and \(V_2\) together. Consider what happens when adding half of each together
+\begin{align}
+  \odv[2]{}{x}\left(\frac{V_1}{2}\right) + \odv[2]{}{x}\left(\frac{V_2}{2}\right) &= -\frac{\rho}{\epsilon_0} \\
+  \odv[2]{}{x}\left(\frac{V_1+V_2}{2}\right) &= -\frac{\rho}{\epsilon_0}
+\end{align}
+
+
+\emph{Voil\`a}. We have found a new solution to the equation. But why does this help us? Recall that we can generally find an infinite set of these solutions, call them \(\{V_n\}\), which are generally sinusoidal. According to \textbf{Dirichlet's theorem}, virtually any function (that is of interest) can be expressed as an infinite sum of sinusoids. Generally, if \(V_0(x)\) is some function, then we can express it as\footnote{Two caveats. One, we are technically demonstrating the way to solve \emph{Laplace's equation}, which is very similar and can be used to solve Poisson's equation. Two, \(V_0(x)\) is what's called a \emph{boundary potential} on \(0\leq x \leq a\), that is where the \(a\) comes from.}
+\begin{equation}
+  V_0(x) = \sum_{n=1}^{\infty}C_n \sin\left(\frac{n\pi x}{a}\right)
+\end{equation}
+
+
+\(\{C_n\}\) is just a set of constants to ensure that the solutions add up to the correct value. We are not going to find these constants, for treatment of that, see Chapter 2.6 (though it is more advanced and requires knowledge of integrals). But constants are the easy part, using the sum rule and the constant multiple rule, we do not have to worry about the derivatives of \(\{C_n\}\). But these functions are sinusoids, we have not found the derivative of those. Thus, I shall present two arguments for deriving the derivative of \(\sin(x)\).
+
+
+First, we will do it from first principles.
+\begin{align}
+  \odv{}{x}\sin(x) &= \lim_{h\to 0}\frac{\sin(x+h)-\sin(x)}{h} \nonumber \\
+                   &= \lim_{h\to 0}\frac{\sin(x)\cos(h)+\sin(h)\cos(x)-\sin(x)}{h} \nonumber \\
+                   &= \lim_{h\to 0}\frac{\sin(x)(\cos(h)-1)+\cos(x)\sin(h)}{h} \nonumber \\
+                   &= \lim_{h\to 0}\left(\sin(x)\cdot\frac{\cos(h)-1}{h}+\cos(x)\cdot\frac{\sin(h)}{h}\right) \nonumber \\
+                   &= \sin(x)\cdot\lim_{h\to 0}\frac{\cos(h)-1}{h} + \cos(x)\cdot\lim_{h\to 0}\frac{\sin(h)}{h}
+\end{align}
+
+
+We are kind of stuck at this step. We need to evaluate these two limits to find the derivative. However, we can use some outside help. Using SageMath, we can find the limit like this:
+
+\begin{sagecommandline}
+  sage: f(x) = (cos(x)-1)/x
+  sage: f.limit(x=0)
+\end{sagecommandline}
+
+
+Which will yield the result for the limit, 0. The second limit can be found similarly:
+\begin{sagecommandline}
+  sage: f(x) = sin(x)/x
+  sage: f.limit(x=0)
+\end{sagecommandline}
+
+
+Admittedly, this feels cheap and we will find these limits later on. In the interest of the progression of the book, you may also convince yourself that the limit is as such by plotting the function. For example, to plot the function in the first limit, run:
+\begin{lstlisting}[style=DefaultSageInput, numbers=right, xleftmargin=0pt, firstnumber=7]
+ sage: plot((cos(x)-1)/x)
+\end{lstlisting}
+
+
+Using our limits, it turns out that the derivative of \(\sin(x)\) is
+\begin{equation}
+  \odv{}{x}\sin(x) = \cos(x)
+\end{equation}
+
+
+While this is rigorous, I believe we can have an alternate, more interesting proof. Consider the unit circle. Place a point \(P\) on the circle at angle \(x\) measured from the positive \(x\)-axis. The coordinates of \(P\) are \((\cos(x),\sin(x))\). 
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=4]
+    \coordinate (x) at (0.15, 0);
+    \coordinate (O) at (0,0);
+    \coordinate (p) at (0.10607, 0.10607);
+    \coordinate (r) at (0.075, 0.12990);
+    \draw (0,0) circle [radius=1cm];
+    \node[circle, fill=black, inner sep=1.5pt] at (0,0) {};
+    \draw[black] (0,0) node[below left] {\(O\)};
+    \draw[->,thick] (-1.5,0)--(1.5,0) node[right]{$x$};
+    \draw[->,thick] (0,-1.5)--(0,1.5) node[above]{$y$};
+    \node[circle, fill=black, inner sep=1.5pt] at (0.5,0.86603) {};
+    \draw[black] (0.5,0.86603) node[above right] {\(R\)};
+    \node[circle, fill=black, inner sep=1.5pt] at (0.70711,0.70711) {};
+    \draw[black] (0.70711,0.70711) node[above right] {\(P\)};
+    \node[circle, fill=black, inner sep=1.5pt] at (0.70711,0.86603) {};
+    \draw[black] (0.70711,0.86603) node[above right] {\(Q\)};
+    \draw (0,0) -- (0.70711,0.70711);
+    \draw (0,0) -- (0.5,0.86603);
+    \draw (0.70711, 0.70711) -- (0.70711,0);
+    \draw (0.5, 0.86603) -- (0.5,0);
+    \pic [draw,pic text={$x$}, angle eccentricity=1.5] {angle = x--O--p};
+    \pic [draw,pic text={{\tiny $\dd x$}}, angle eccentricity=1.5] {angle = p--O--r};
+  \end{tikzpicture}
+  \caption{Unit circle with two right triangles.}
+\end{figure}
+
+
+Since it is a unit circle, the height of the triangle with point \(P\) has a height of \(\sin(x)\). Suppose I add a small angle \(\dd x\) to \(x\), allowing us to form another triangle with point \(R\). Again, for illustration purposes, I have drawn \(\dd x\) to be quite big, but it should tend to 0. The latter triangle has a height of \(\sin(x+\dd x)\). The vertical distance \(QP\) is thus \(\sin(x+\dd x)-\sin(x)\). Recall the definition of the derivative, what we want is to find
+\begin{equation}
+  \frac{\sin(x+\dd x)-\sin(x)}{\dd x}
+\end{equation}
+
+
+Thanks to the arc length formula, \(\dd x\) is actually the distance \(RP\). As \(\dd x\) tends to 0, the curved arc \(RP\) becomes more and more like a straight line. Thus, in effect, we have a right triangle \(PQR\). The fraction we had before is actually
+
+\begin{equation}
+  \frac{\sin(x+\dd x)-\sin(x)}{\dd x} = \frac{QP}{RP}
+\end{equation}
+
+
+If we do some angle chasing, we can show that actually, \(\angle QPR=x\). Then, the coincidence.
+
+\begin{align}
+  \cos(x) &= \cos(\angle QPR) \\
+          &= \frac{QP}{RP} \\
+          &= \frac{\sin(x+\dd x)-\sin(x)}{\dd x}
+\end{align}
+
+
+Thus, we are done. We now have two separate ways to find the derivative of \(\sin(x)\).

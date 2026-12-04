@@ -1,0 +1,5 @@
+\mmzMemo 
+\global \mmzContextExtra {}%
+%
+\mmzSource 
+\begin {tikzpicture}[scale=4] \draw (0,0) circle [radius=1cm]; \node [circle, fill=black, inner sep=1.5pt] at (0,0) {}; \draw [black] (0,0) node[below left] {\(O\)}; \draw [->,thick] (-1.5,0)--(1.5,0) node[right]{$x$}; \draw [->,thick] (0,-1.5)--(0,1.5) node[above]{$y$}; \node [circle, fill=black, inner sep=1.5pt] at (0.5,0.86603) {}; \draw [black] (0.5,0.86603) node[above right] {\(R\)}; \node [circle, fill=black, inner sep=1.5pt] at (0.70711,0.70711) {}; \draw [black] (0.70711,0.70711) node[above right] {\(P\)}; \draw (0,0) -- (0.70711,0.70711); \draw (0,0) -- (0.5,0.86603); \end {tikzpicture}
