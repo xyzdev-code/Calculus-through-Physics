@@ -123,6 +123,8 @@ While this is rigorous, I believe we can have an alternate, more interesting pro
     \draw (0,0) -- (0.5,0.86603);
     \draw (0.70711, 0.70711) -- (0.70711,0);
     \draw (0.5, 0.86603) -- (0.5,0);
+    \draw[dotted] (0.70711, 0.70711) -- (0.70711,0.86603);
+    \draw[dotted] (0.5,0.86603) -- (0.70711,0.86603);
     \pic [draw,pic text={$x$}, angle eccentricity=1.5] {angle = x--O--p};
     \pic [draw,pic text={{\tiny $\dd x$}}, angle eccentricity=1.5] {angle = p--O--r};
   \end{tikzpicture}
@@ -152,4 +154,71 @@ If we do some angle chasing, we can show that actually, \(\angle QPR=x\). Then, 
 \end{align}
 
 
-Thus, we are done. We now have two separate ways to find the derivative of \(\sin(x)\).
+Thus, we are done. We now have two separate ways to find the derivative of \(\sin(x)\). To find the derivative of \(\cos(x)\), we can apply a similar procedure, but in the interest of time, I will provide the proof from first principles.
+
+
+\begin{align}
+  \odv{}{x} \cos(x) &= \lim_{h\to 0}\frac{\cos(x+h)-\cos(x)}{h} \nonumber \\
+                    &= \lim_{h\to 0}\frac{\cos(x)\cos(h)-\sin(x)\sin(h)-\cos(x)} \nonumber \\
+                    &= \lim_{h\to 0}\frac{\cos(x)(\cos(h)-1)-\sin(x)\sin(h)}{h} \nonumber \\
+                    &= \cos(x)\cdot\lim_{h\to 0}\frac{\cos(h)-1}{h} -\sin(x)\cdot\lim_{h\to 0}\frac{\sin(h)}{h} \nonumber \\
+                    &= -\sin(x)
+\end{align}
+
+
+Again, using Sage, we can find the limits which are coincidentally the same. Please do memorize these fundamental derivatives, they will become the building blocks of more complex topics later on. One of the last basic trigonometric functions we have not found its derivative is \(\tan(x)\). We will find its derivative in the next section.
+
+\begin{problem}[1]
+  Find the derivatives of the following w.r.t \(x\):
+  \begin{enumerate}[label=\alph*)]
+    \item{\(2\sin(x)\)}
+    \item{\(\sin(x)+\cos(x)\)}
+    \item{\(x^2+\pi\sin(x)\)}
+    \item{\(\cos(-x)\)}
+    \item{\(\sin(x+\frac{\pi}{2})-(x+2)^2\)}
+    \item{\(\left(\sin(\frac{1}{2}x)+\cos(\frac{1}{2}x)\right)^2\)}
+  \end{enumerate}
+\end{problem}
+
+
+\begin{problem}[1]
+  Using the tangent line formula in \Cref{tangentlineprob}, find the tangent line of \(\sin(x)\) at:
+  \begin{enumerate}[label=\alph*)]
+    \item{\(x=0\)}
+    \item{\(x=\pi\)}
+    \item{\(x=2\pi\)}
+  \end{enumerate}
+
+
+  Find the gradient of each of the tangent line. What is the relation between the gradient at each of the \(x\) values and \(\cos(x)\).
+\end{problem}
+
+
+\begin{problem}[2]
+  Similar to how we found the derivative of \(\sin(x)\) geometrically, use a similar argument to find the derivative of \(\cos(x)\).
+\end{problem}
+
+
+\begin{problem}[2]
+  Suppose we define:
+  \begin{align}
+    \begin{bmatrix}
+      1 \\
+      0
+    \end{bmatrix} &= \sin(x) \\
+    \begin{bmatrix}
+      0 \\
+      1
+    \end{bmatrix} &= \cos(x)
+  \end{align}
+
+
+  Find the matrix \(D\) such that when applied to the vectors that represent the two trigonometric functions, we get the correct derivative in terms of the vectors we have defined. Does \(D\) find the correct derivative for functions in the general form of \(f(x)=C_1\sin(x)+C_2\cos(x)\)?
+\end{problem}
+\begin{problem}
+  Find the corresponding electric fields of the following potentials:
+  \begin{enumerate}[label=\alph*)]
+    \item{\(0\)}
+    \item{\(2\cos^2\left(\frac{1}{2}x\right)-1\)}
+  \end{enumerate}
+\end{problem}
