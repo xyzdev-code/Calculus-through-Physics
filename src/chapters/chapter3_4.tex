@@ -1,2 +1,112 @@
 \section{Product and Quotient rule}
 
+
+So far, we have tackled two major classes of functions and their derivatives. Suppose we now look at a different potential:
+
+\begin{equation}
+  V(x) = A\frac{\e^{x}}{x} \label{debyehuckel}
+\end{equation}
+
+
+If you are interested, this was first given by Debye and H{\"u}ckel in their theory of \emph{electrolytes}\footnote{For simplicity, I have ignored a negative sign and a constant for the exponent of e. But for completeness' sake, the potential is actually \(V(r)=Q\frac{e^{-\lambda r}}{r}\).}. Of course, what we are interested is the derivative of this potential. \(A\) is a constant in which we know is trivial to deal with. Disregarding it, we essentially have the product of two functions: \(\e^x\) and \(x^{-1}\). We can find the derivative of the latter by using the power rule. Thus, we are left with two problems. Firstly, we have to find the derivative of \(\e^x\). Then, we need to somehow find the derivative of two functions multiplied together. We shall deal with the former first. Applying the definition of the derivative
+
+
+\begin{align}
+\odv{}{x} \e^x &= \lim_{h \to 0} \frac{\e^{x+h} - \e^x}{h} \nonumber \\
+               &= \lim_{h \to 0} \frac{\e^x \cdot \e^h - \e^x}{h} \nonumber \\
+               &= \lim_{h \to 0} \frac{\e^x(\e^h - 1)}{h} \nonumber \\
+               &= \e^x \lim_{h \to 0} \frac{\e^h - 1}{h} 
+\end{align}
+
+
+Again, we are left with a limit. While we can use Sage to find the limit, we can also use the \emph{compound interest} definition to find this limit
+\begin{align}
+  \lim_{x\to \infty} \left(1+\frac{1}{x}\right)^x &= \e \\
+  \lim_{x\to \infty} \ln(1+\frac{1}{x})^x &= \ln(\e) \nonumber \\
+  \lim_{x\to \infty} x\ln(1+\frac{1}{x}) &= 1 \nonumber \\
+\end{align}
+
+
+Setting \(y=x^{-1}\), we have
+\begin{align}
+  \lim_{y\to 0} \frac{\ln(1+y)}{y} &= 1 \\
+\end{align}
+
+Finally, let \(z=\ln(1+y)\), thus \(y=\e^z-1\) (do notice that as \(y\) tends to 0, \(z\) tends to \(\ln(1)\) which is 0)
+
+\begin{align}
+  \lim_{z\to 0}\frac{z}{\e^z-1} &= 1 \nonumber \\
+  \lim_{z\to 0}\frac{\e^z-1}{z} &= 1
+\end{align}
+
+
+And there we have it, a very surprising revelation. The derivative of \(\e^x\) is itself, \(\e^x\).
+\begin{equation}
+  \odv{}{x}\e^x = \e^x
+\end{equation}
+
+
+Fortunately, we do not have to do all of this derivation every time if we adopt a different definition of e which is equivalent. 
+\begin{definition}
+  \textit{(Euler's number)} Define \(\e\) as the number such that it satisfies:
+  \begin{equation}
+    \lim_{h\to 0}\frac{\e^h-1}{h} = 1
+  \end{equation}
+\end{definition}
+
+
+This being said, we are ready to tackle the second problem, namely what is the derivative of the product of \(\e^x\) and \(x^{-1}\). To answer this, we need the \textbf{product rule}.
+\begin{theorem}
+  The \textbf{product rule} states that for two differentiable functions \(f(x)\) and \(g(x)\), the derivative of their product is
+  \begin{equation}
+    \odv{}{x}(fg) = f'g + g'f
+  \end{equation}
+\end{theorem}
+\begin{proof}
+  Again, start off from first principles
+  \begin{align}
+    \odv{}{x}(f(x)g(x)) &= \lim_{h\to 0}\frac{f(x+h)g(x+h)-f(x)g(x)}{h} \nonumber \\
+                        &= \lim_{h\to 0}\frac{f(x+h)g(x+h)-f(x+h)g(x)+f(x+h)g(x)-f(x)g(x)}{h} \nonumber \\
+                        &= \lim_{h\to 0}\left(f(x+h)\frac{g(x+h)-g(x)}{h}+g(x)\frac{f(x+h)-f(x)}{h}\right) \nonumber \\
+                        &= f(x)g'(x) + g(x)f'(x)
+  \end{align}
+\end{proof}
+
+
+Using this, we can now find the derivative of \(V\) in \Cref{debyehuckel}.
+
+\begin{align}
+  V'(x) &= A\left(x^{-1}e^x-x^{-2}e^x\right) \nonumber \\
+        &= Ae^x\left(\frac{1}{x}-\frac{1}{x^2}\right)
+\end{align}
+
+
+Given that we can find the derivative of a product of two functions, perhaps we should be also be able to find the derivative of a ratio of two functions. This is the \textbf{quotient rule}.
+\begin{theorem}
+  The \textbf{quotient rule} states that for two differentiable functions \(f(x)\) and \(g(x)\), the derivative of their ratio is\footnotemark
+  \begin{equation}
+    \odv{}{x}\left(\frac{f(x)}{g(x)}\right) = \frac{f'(x)g(x)-g'(x)f(x)}{(g(x))^2}
+  \end{equation}
+\end{theorem}
+\begin{proof}
+  From first principles:
+  \begin{align}
+    \odv{}{x}\left(\frac{f(x)}{g(x)}\right) &= \lim_{h\to 0}\frac{\frac{f(x+h)}{g(x+h)}-\frac{f(x)}{g(x)}}{h} \nonumber \\
+                                            &= \lim_{h\to 0}\frac{f(x+h)g(x)-f(x)g(x+h)}{hg(x)g(x+h)} \nonumber \\
+                                            &= \lim_{h\to 0}\frac{f(x+h)g(x)-f(x)g(x+h)}{h} \cdot \lim_{h\to 0}\frac{1}{g(x)g(x+h)} \nonumber \\
+                                            &= \lim_{h\to 0}\frac{f(x+h)g(x)-f(x)g(x)+f(x)g(x)-f(x)g(x+h)}{h} \cdot \frac{1}{(g(x))^2} \nonumber \\
+                                            &= \left(\lim_{h\to 0}\frac{f(x+h)g(x)-f(x)g(x)}{h}-\lim_{h\to 0}\frac{f(x)g(x+h)-f(x)g(x)}{h}\right) \cdot \frac{1}{(g(x))^2} \nonumber \\
+                                            &= \left(g(x)\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}-f(x)\lim_{h\to 0}\frac{g(x+h)-g(x)}{h}\right)\cdot \frac{1}{(g(x))^2} \nonumber \\
+                                            &= \frac{f'(x)g(x)-f(x)g'(x)}{(g(x))^2}
+  \end{align}
+\end{proof}
+\footnotetext{Of course, \(g(x)\neq 0\).}
+
+We can similarly find the derivative of \Cref{debyehuckel} using the quotient rule:
+\begin{align}
+  V'(x) &= A\frac{x\e^x-\e^x}{x^2} \nonumber \\
+        &= A\e^x\left(\frac{1}{x}-\frac{1}{x^2}\right)
+\end{align}
+
+
+Expectedly, these two methods yield the same result.
