@@ -40,7 +40,7 @@ Finally, let \(z=\ln(1+y)\), thus \(y=\e^z-1\) (do notice that as \(y\) tends to
 \end{align}
 
 
-And there we have it, a very surprising revelation. The derivative of \(\e^x\) is itself, \(\e^x\).
+And there we have it, a very surprising revelation. The derivative of \(\e^x\) is itself, \(\e^x\). (Not very surprising though, if you have done \Cref{derivativeofe}.)
 \begin{equation}
   \odv{}{x}\e^x = \e^x
 \end{equation}
@@ -109,4 +109,76 @@ We can similarly find the derivative of \Cref{debyehuckel} using the quotient ru
 \end{align}
 
 
-Expectedly, these two methods yield the same result.
+Expectedly, these two methods yield the same result. Using the quotient rule, we can also find the derivative of \(\tan(x)\).
+\begin{align}
+  \odv{}{x}\tan(x) &= \odv{}{x}\frac{\sin(x)}{\cos(x)} \\
+                   &= \frac{\cos^2(x)+\sin^2(x)}{\cos^2(x)} \\
+                   &= \frac{1}{\cos^2(x)} \\
+                   &= \sec^2(x)
+\end{align}
+
+
+
+\begin{figure}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.6} 
+  \begin{tabularx}{0.4\linewidth}{>{\centering\arraybackslash}X >{\centering\arraybackslash}X}
+    \toprule
+    \(f\) & \(\odv{f}{x}\) \\ 
+    \midrule
+    \(\sin(x)\) & \(\cos(x)\) \\
+    \(\cos(x)\) & \(-\sin(x)\) \\
+    \(\tan(x)\) & \(\sec^2(x)\) \\
+    \(\sec(x)\) & \(\sec(x)\tan(x)\) \\
+    \(\csc(x)\) & \(-\csc(x)\cot(x)\) \\
+    \(\cot(x)\) & \(-\csc^2(x)\) \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Common trigonometric functions and their derivatives.}
+\end{figure}
+
+
+The derivation of the derivatives of the reciprocal trigonometric functions will be left as an exercise for the reader (\Cref{derivativeofreciprocaltrig}). 
+\begin{problem}
+  Prove the constant multiple rule using the product rule.
+\end{problem}
+\begin{problem}[2]
+  Find the derivatives of the reciprocal trigonometric functions: \(\sec(x)\), \(\csc(x)\) and \(\cot(x)\). \label{derivativeofreciprocaltrig}
+\end{problem}
+\begin{problem}[1]
+  Find, using only the quotient rule, the derivative w.r.t x
+  \begin{enumerate}[label=\alph*)]
+    \item{\(\frac{1}{x}\)}
+    \item{\(\frac{1}{x^2}\)}
+    \item{\(\frac{1}{x^3}\)}
+  \end{enumerate}
+
+
+  Verify the derivative is indeed correct first using the product rule, then the power rule.
+\end{problem}
+\begin{problem}[2]
+  Find the derivatives of the following w.r.t x
+  \begin{enumerate}[label=\alph*)]
+    \item{\(\frac{e^x}{x^2}\)}
+    \item{\((x^2-1)(3x^3-2x+5)\)}
+    \item{\((\sqrt{x}-1)(x^{-4}+2\sqrt[3]{x})\)}
+    \item{\((x+5)(x+6)(x+7)\)}
+    \item{\(\frac{\sqrt{x}-2}{5x^2+10}\)}
+    \item{\(x(\e^x+2)(\e^{-x}+x^3)\)}
+  \end{enumerate}
+\end{problem}
+\begin{problem}[3]
+  Prove the following for a collection of differentiable functions \(f_1,\cdots,f_n\):
+  \begin{equation}
+    \odv{}{x}\left(\prod^{n}_{i=1}f_i(x)\right) = \sum_{i=1}^{n}\left(f'_{i}(x)\prod^{n}_{j=1,j\neq i}f_j(x)\right)
+  \end{equation}
+\end{problem}
+\begin{problem}[2]
+  Given the complex exponential function definition of \(\sin(\theta)\)
+  \begin{equation}
+    \sin(\theta) = \frac{\e^{i\theta}-\e^{-i\theta}}{2i}
+  \end{equation}
+
+
+  find the derivative w.r.t \(\theta\) of it using this definition. The derivative of \(\e^{i\theta}\) w.r.t \(\theta\) is \(i\e^{i\theta}\).
+\end{problem}
