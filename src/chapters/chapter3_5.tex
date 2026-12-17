@@ -1,1 +1,168 @@
 \section{Chain rule}
+
+
+We return to the complete form of the potential (of an ion) in the Debye H\"uckel theory. Namely
+\begin{equation}
+  V(r) = A\frac{e^{-\kappa r}}{r} \label{completedebye}
+\end{equation}
+
+
+Compare this to the standard expression for the potential for a charge
+\begin{equation}
+  V(r) = \frac{1}{4\pi\epsilon_0}\frac{Q}{r}
+\end{equation}
+
+
+Apart from the constants we are going to ignore, a stark difference is the addition of the \(e^{-\lambda r}\) term. Consider a short distance from the ion \(r\ll\kappa^{-1}\) in an electrolyte\footnote{An electrolyte is a substance that conducts electricity through the movement of ions. \(\kappa\) represents the \emph{inverse} Debye length.}, this effectively means \(e^{-\kappa r}\approx1\), which resembles the standard potential of a charge. However, as \(r\) increases, the \(e^{-\kappa r}\) term coupled with the \(r^{-1}\) term reduces the strength of the potential much quicker than just an \(r^{-1}\) term. The physical reason for this is \emph{screening}. Essentially, surrounding ions can be repelled in such a way that they tend to "screen" out the electric field of the chosen ion, which then turns the electric interaction between particles short-ranged. In any case, what we are interested however, is to find the derivative of \Cref{completedebye}. We basically have all the tools necessary at our disposal, except that we do not know the derivative of \(e^{-\kappa r}\). This is where the \textbf{chain rule} comes in. Notice that we can separate this into two functions
+\begin{align}
+  f(x) &= e^x \\
+  g(x) &= -\kappa x \\
+  f(g(r)) &= e^{-\kappa r}
+\end{align}
+
+
+Therefore, we need to find the derivative of the composition of two functions.
+\begin{theorem}
+  The \textbf{chain rule} states that for two differentiable functions \(f\) and \(g\), the derivative of their composition \(f\circ g\) is
+  \begin{equation}
+    \odv{}{x}f(g(x)) = f'(g(x))g'(x)
+  \end{equation}
+\end{theorem}
+\begin{proof}
+  From first principles
+  \begin{align}
+    \odv{}{x}f(g(x)) &= \lim_{h\to 0}\frac{f(g(x+h))-f(g(x))}{h}
+  \end{align}
+
+
+  We shall consider two cases. Either \(g(x+h)-g(x)=0\) for some arbitrarily small value of \(h\) or \(g(x+h)-g(x)\neq0\). In the former case, \(f(g(x+h))-f(g(x))=0\), meaning that both \(g'(x)\) and \((f(g(x)))'\) have to equal 0, proving the chain rule. In the latter case, consider
+  \begin{align}
+    \lim_{h\to 0}\frac{f(g(x+h))-f(g(x))}{h} &= \lim_{h\to 0}\frac{f(g(x+h))-f(g(x))}{g(x+h)-g(x)}\cdot\frac{g(x+h)-g(x)}{h} 
+  \end{align}
+
+
+  Let \(u=g(x)\), \(k=g(x+h)-g(x)\)
+  \begin{align}
+    \lim_{h\to 0}\frac{f(g(x+h))-f(g(x))}{g(x+h)-g(x)}\cdot\frac{g(x+h)-g(x)}{h} = \lim_{h\to 0}\frac{f(u+k)-f(u)}{k}\cdot\frac{g(x+h)-g(x)}{h}
+  \end{align}
+
+
+  Notice that as \(h\to 0\), \(k\to 0\)
+  \begin{align}
+    \lim_{h\to 0}\frac{f(u+k)-f(u)}{k}\cdot\frac{g(x+h)-g(x)}{h} &= \lim_{k\to 0}\frac{f(u+k)-f(u)}{k}\cdot\lim_{h\to0}\frac{g(x+h)-g(x)}{h} \nonumber \\
+                                                                 &= f'(u)g'(x) \nonumber \\
+                                                                 &= f'(g(x))g'(x)
+  \end{align}
+\end{proof}
+
+
+Using the chain rule, we can easily find the derivative of \(e^{-\kappa r}\) w.r.t \(r\)
+\begin{align}
+  \odv{}{r}e^{-\kappa r} &= -\kappa e^{-\kappa r}
+\end{align}
+
+
+Thus, the derivative of \Cref{completedebye} is, using the chain rule, quotient rule and constant multiple rule
+\begin{equation}
+  V'(r) = -\frac{Ae^{-\kappa r}(\kappa r+1)}{r^2}
+\end{equation}
+
+
+Recall in Chapter 3.3 the sinusoids in \Cref{v0sinusoids} having the general form \(\sin\left(\frac{n\pi x}{a}\right)\). The derivative of that using the chain rule is
+\begin{equation}
+  \odv{}{x}\sin\left(\frac{n\pi x}{a}\right) = \frac{n\pi}{a}\cos\left(\frac{n\pi x}{a}\right)
+\end{equation}
+
+
+This is the reason why the chain rule is so powerful, in practice, many functions are compositions of functions in which we know the derivatives of. The chain rule also allows us to obtain the trick of \textbf{logarithmic differentiation}. But for that, we have to first find the derivative of \(\ln(x)\). Again, we shall start from first (yes, for these common functions, \emph{principles})
+\begin{align}
+  \odv{}{x}\ln(x) &= \lim_{h\to 0}\frac{\ln(x+h)-\ln(x)}{h} \nonumber \\
+                  &= \frac{1}{x}\lim_{h\to 0}\ln(1+\frac{h}{x})^{\frac{x}{h}}
+\end{align}
+
+Let \(u=\frac{h}{x}\), thus as \(h\to 0\), \(u\to 0\)
+\begin{align}
+  \frac{1}{x}\lim_{h\to 0}\ln(1+\frac{h}{x})^{\frac{x}{h}} &= \frac{1}{x}\ln(\lim_{u\to 0}(1+u)^{\frac{1}{u}})
+\end{align}
+
+
+This is exactly the limit we had while finding the derivative of \(\e^x\), in which we already know is 1. Hence
+\begin{equation}
+  \odv{}{x}\ln(x) = \frac{1}{x}
+\end{equation}
+
+
+Coupled with the chain rule, we have
+\begin{equation}
+  \odv{}{x}\ln(f(x)) = \frac{f'(x)}{f(x)}
+\end{equation}
+
+
+We are ready to do some logarithmic differentiation now. Consider the function \(f(x)=x^x\).\footnote{Be careful, since \(x\) is not some constant, we are unable to use the power rule in this case.} If we take the natural log of it
+\begin{equation}
+  \ln(f(x)) = x\ln(x)
+\end{equation}
+
+
+Then take the derivative on both sides
+\begin{equation}
+  \frac{f'(x)}{f(x)} = 1+\ln(x)
+\end{equation}
+
+We simply multiply both sides by \(f(x)\)
+\begin{equation}
+  f'(x) = x^x(1+\ln(x))
+\end{equation}
+
+
+Look at how easily we have obtained the derivative of \(x^x\).
+\begin{figure}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.6} 
+  \begin{tabularx}{0.4\linewidth}{>{\centering\arraybackslash}X >{\centering\arraybackslash}X}
+    \toprule
+    \(f\) & \(\odv{f}{x}\) \\ 
+    \midrule
+    \(e^x\) & \(e^x\) \\
+    \(a^x\) & \(a^x\ln(a)\) \\
+    \(\ln(x)\) & \(\frac{1}{x}\) \\
+    \(\log_a(x)\) & \(\frac{1}{x\ln(a)}\) \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Common logarithmic and exponential functions and their derivatives.}
+\end{figure}
+
+
+Lastly, do take not of the domain of the derivative of \(\ln(x)\). While \(x^{-1}\) may suggest that the derivative of the natural logarithm exists for negative \(x\) values, since \(\ln(x)\) is only defined for \(x>0\), the derivative follows suit.
+
+
+Before we end off this chapter on the basic derivatives, we have a final class of functions we have not found the derivatives of, the \emph{inverse trigonometric functions}. For example, to find the derivative of \(f(x)=\arcsin(x)\), we start off by modifying the equation
+\begin{align}
+  f(x) &= \arcsin(x) \nonumber \\
+  \sin(f(x)) &= x \nonumber \\
+  \odv{}{x}\sin(f(x)) &= 1 \nonumber \\
+  \cos(f(x))\odv{f(x)}{x} &= 1 \nonumber \\
+  \odv{f}{x} &= \frac{1}{\cos(f(x))} \nonumber \\
+  \odv{f}{x} &= \frac{1}{\sqrt{1-\sin^2(f(x))}} \nonumber \\
+  \odv{f}{x} &= \frac{1}{\sqrt{1-x^2}}
+\end{align}
+
+
+Do take note that the domain of this is \(-1<x<1\).
+\begin{figure}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.6} 
+  \begin{tabularx}{0.4\linewidth}{>{\centering\arraybackslash}X >{\centering\arraybackslash}X}
+    \toprule
+    \(f\) & \(\odv{f}{x}\) \\ 
+    \midrule
+    \(\arcsin(x)\) & \(\frac{1}{\sqrt{1-x^2}}\) \\
+    \(\arccos(x)\) & \(-\frac{1}{\sqrt{1-x^2}}\) \\
+    \(\arctan(x)\) & \(\frac{1}{1+x^2}\) \\
+    \(\arcsec(x)\) & \(\frac{1}{|x|\sqrt{1-x^2}}\) \\
+    \(\arccsc(x)\) & \(-\frac{1}{|x|\sqrt{1-x^2}}\) \\
+    \(\arccot(x)\) & \(-\frac{1}{1+x^2}\) \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Common inverse trigonometric functions and their derivatives.}
+\end{figure}
