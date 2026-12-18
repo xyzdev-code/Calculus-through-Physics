@@ -9,7 +9,7 @@ We return to the complete form of the potential (of an ion) in the Debye H\"ucke
 
 Compare this to the standard expression for the potential for a charge
 \begin{equation}
-  V(r) = \frac{1}{4\pi\epsilon_0}\frac{Q}{r}
+  V(r) = \frac{1}{4\pi\epsilon_0}\frac{Q}{r} \label{coloumbpotential}
 \end{equation}
 
 
@@ -165,4 +165,72 @@ Do take note that the domain of this is \(-1<x<1\).
     \bottomrule
   \end{tabularx}
   \caption{Common inverse trigonometric functions and their derivatives.}
+  \label{inversetrigtable}
 \end{figure}
+\begin{problem}[1]
+  From first principles, find the derivative of \(\log_a(x)\) and \(a^x\) w.r.t \(x\).
+\end{problem}
+\begin{problem}[2]
+  Derive all the derivatives in \Cref{inversetrigtable} from first principles.
+\end{problem}
+\begin{problem}[2]
+  Find the derivatives of the following using logarithmic differentiation w.r.t \(x\):
+  \begin{enumerate}[label=\alph*)]
+    \item{\((1-x^2)^{\cos(x)}\)}
+    \item{\(\frac{x^3\sqrt{1-x^2}}{1-2x}\)}
+    \item{\((x+1)(x+2)(x+3)\)}
+  \end{enumerate}
+\end{problem}
+\begin{problem}[2]
+  Find the derivatives of the following w.r.t \(x\):
+  \begin{enumerate}[label=\alph*)]
+    \item{\(\sin(\e x)\)}
+    \item{\(\arctan(\sqrt{x})\)}
+    \item{\(e^{2x}\cot(x^2+1)\)}
+    \item{\(e^{\sin(\e x)}\)}
+    \item{\((x+1)^3(x+2)^4\)}
+    \item{\(\frac{\sin(2x^2+1)\e^{\sqrt{x}}}{\ln(2x^2-1)}\)}
+  \end{enumerate}
+\end{problem}
+\begin{problem}[2]
+  \textit{(Newton's Method)} If \(x_n\) is an approximation of a root of \(f(x)\) and if \(f'(x_n)\neq 0\), the next approximation of the root is given by
+  \begin{equation}
+    x_{n+1} = x_n-\frac{f(x_n)}{f'(x_n)}
+  \end{equation}
+
+
+  Hence, find an approximation to the solution to \(\sin(x)-x=1\) that lies in the interval [-3,0]. Find the approximation to 5 decimal places.
+\end{problem}
+\begin{problem}[1]
+  We have been finding the derivatives of the trigonometric functions in \emph{radians}, but what are the derivatives of the common trigonometric functions in \emph{degrees}? Is there any difference?
+\end{problem}
+\section*{Further problems}
+\begin{problem}[2]
+  \textit{(Wronskian)} The Wronskian of two differentiable functions \(f\) and \(g\) is 
+  \begin{equation}
+    W(f,g)=\begin{vmatrix}
+      f & g \\
+      f' & g'
+    \end{vmatrix}
+  \end{equation}
+
+
+  Find the Wronskians of the following pairs of functions:
+  \begin{enumerate}[label=\alph*)]
+    \item{\(f(x)=6\cos(2x),g(x)=2\cos^2(x)-2\sin^2(x)\)}
+    \item{\(f(x)=x^2, g(x)=x^3\)}
+    \item{\(f(x)=e^x, g(x)=e^{x+2}\)}
+  \end{enumerate}
+\end{problem}
+\begin{problem}
+  Derive the electric field of a charge from \Cref{coloumbpotential}.
+\end{problem}
+\begin{problem}[1]
+  Suppose two functions \(f(x)\) and \(g(x)\) satisfies the relation \(f'(x)=g'(x)\), does \(f(x)=g(x)\)? Is the converse true?
+\end{problem}
+\begin{problem}[2]
+  Find \(f'\left(\frac{3\pi}{2}\right)\) where \(f(x)=(\sin(x)+1)^x\).
+\end{problem}
+\begin{problem}[3]
+  Find the derivative of \(x^x\) without using logarithmic differentiation.
+\end{problem}
