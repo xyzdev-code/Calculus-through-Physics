@@ -1,7 +1,7 @@
 \section{Chain rule}
 
 
-We return to the complete form of the potential (of an ion) in the Debye H\"uckel theory. Namely
+We return to the complete form of the potential (of an ion) in the Debye H\"uckel theory. Namely\footnote{The \(r\) represents the distance between a point and the charge in question.}
 \begin{equation}
   V(r) = A\frac{e^{-\kappa r}}{r} \label{completedebye}
 \end{equation}
@@ -186,8 +186,8 @@ Do take note that the domain of this is \(-1<x<1\).
   \begin{enumerate}[label=\alph*)]
     \item{\(\sin(\e x)\)}
     \item{\(\arctan(\sqrt{x})\)}
-    \item{\(e^{2x}\cot(x^2+1)\)}
-    \item{\(e^{\sin(\e x)}\)}
+    \item{\(\e^{2x}\cot(x^2+1)\)}
+    \item{\(\e^{\sin(\e x)}\)}
     \item{\((x+1)^3(x+2)^4\)}
     \item{\(\frac{\sin(2x^2+1)\e^{\sqrt{x}}}{\ln(2x^2-1)}\)}
   \end{enumerate}
@@ -219,11 +219,11 @@ Do take note that the domain of this is \(-1<x<1\).
   \begin{enumerate}[label=\alph*)]
     \item{\(f(x)=6\cos(2x),g(x)=2\cos^2(x)-2\sin^2(x)\)}
     \item{\(f(x)=x^2, g(x)=x^3\)}
-    \item{\(f(x)=e^x, g(x)=e^{x+2}\)}
+    \item{\(f(x)=\e^x, g(x)=\e^{x+2}\)}
   \end{enumerate}
 \end{problem}
 \begin{problem}
-  Derive the electric field of a charge from \Cref{coloumbpotential}.
+  Take the derivative of \Cref{coloumbpotential} w.r.t \(r\).
 \end{problem}
 \begin{problem}[1]
   Suppose two functions \(f(x)\) and \(g(x)\) satisfies the relation \(f'(x)=g'(x)\), does \(f(x)=g(x)\)? Is the converse true?
@@ -233,4 +233,22 @@ Do take note that the domain of this is \(-1<x<1\).
 \end{problem}
 \begin{problem}[3]
   Find the derivative of \(x^x\) without using logarithmic differentiation.
+\end{problem}
+\begin{problem}[1]
+  The one-dimensional Laplace's equation is
+  \begin{equation}
+    \odv[2]{V}{x} = 0
+  \end{equation}
+
+
+  It is given that a possible general solution \(V\) is a polynomial of order \(n\). What is the highest possible order of \(n\)? Show that such a \(V\) satisfies for any \(a\)
+  \begin{equation}
+    V(x) = \frac{1}{2}\left(V(x+a)+V(x-a)\right)
+  \end{equation}
+\end{problem}
+\begin{problem}[2]
+  Using \Cref{coloumbpotential}, find the potential \(V(x,y,z)\) for a charge \(+q\) at \((d,0,0)\) and a charge \(-q\) at \((-d,0,0)\). Find an expression for \(r\) in terms of \(x,y,z\).
+\end{problem}
+\begin{problem}[2]
+  Find \(\left(f^{-1}\right)'(2)\) given that \(f(0)=2\) and \(f(x)=4x^3+2\sin(x)+\cos(x)\).
 \end{problem}
