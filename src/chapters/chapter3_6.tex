@@ -1,0 +1,75 @@
+\section{An aside: Related rates}
+
+
+In 1831, Michael Faraday did some experiments, with one having him pulling a loop of wire to the right through a magnetic field. A current thus flowed in the loop.
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[thick, >=stealth]
+    \fill[gray!25] (0,0) rectangle (4,4);
+    \draw (0,0) rectangle (4,4);
+    \node[anchor=west] at (0.25,0.65) {\(\mathbf{B}\) (in)};
+    \draw (2.3,1.2) -- (5.2,1.2)
+          -- (5.2,3.0) -- (2.3,3.0)
+          -- cycle;
+    \draw (5.2,2.75) -- (5.2,2.55);
+    \draw (5.2,1.90) -- (5.2,1.45);
+    \draw[->] (5.2,2.1) -- (6.2,2.1);
+    \node[above] at (5.9,2.1) {\(v\)};
+\end{tikzpicture}
+\caption{Pulling a loop of wire through a magnetic field.}
+\end{figure}
+
+
+The \textbf{electromotive force} (not a force) is the total work done per unit charge around a circuit, denoted \(\mathcal{E}\). Faraday related this to the \emph{flux} of the magnetic field with a formula\footnote{\(B\) is the strength of the magnetic field, \(A\) is the area of the loop and \(\theta\) is the angle between the field lines and the \emph{normal} of the surface.} \(\Phi=BA\cos(\theta)\), which is the net number of field lines passing through the surface, measured in teslas:
+\begin{equation}
+  \mathcal{E} = \left|\odv{\Phi}{t}\right|
+\end{equation}
+
+
+This equation reveals a very important idea: whenever the magnetic flux through a loop changes (across time), an emf \emph{will} appear in the loop. Suppose the magnetic field varies with \(\vec{B}(x)=x^2\). If we assume the loop to be very small, the magnetic field strength anywhere in the loop will essentially be \emph{constant}, which will help us find the emf easier. Therefore
+\begin{equation}
+  \Phi = Ax^2
+\end{equation}
+
+
+Let us differentiate that w.r.t \(x\)
+\begin{equation}
+  \odv{\Phi}{x} = 2Ax
+\end{equation}
+
+
+Wait a minute, the astute amongst you would have realized a problem, in the original equation, we want the derivative of \(\Phi\) w.r.t \(t\). But we seem to only be able to find the derivative with respect to another variable, \(x\). Furthermore, we also know \(\odv{x}{t}\), which is simply the change in displacement over time, the velocity \(v\). If only there was some way to relate these two. Fret not, because we have the idea of \textbf{related rates}. Essentially, if we have a function \(f(x)\) and \(x\) is again a function of another variable \(y\), then using the chain rule, we can write
+\begin{equation}
+  \odv{f}{y} = \odv{f}{x}\cdot\odv{x}{y}
+\end{equation}
+
+
+In our example, we can write the derivative of the magnetic flux w.r.t \(t\) as
+\begin{align}
+  \odv{\Phi}{t} &= \odv{\Phi}{x}\cdot\odv{x}{t} \\
+  \odv{\Phi}{t} &= 2Axv
+\end{align}
+
+
+Thus, we have found the expression for the magnitude of the emf. This also brings us to \textbf{implicit differentiation}. Simply put, we use implicit differentiation when we are not presented with a function \(y=f(x)\), but equations. Suppose\footnote{The reason why we do not just rearrange such that \(y\) is a function of \(x\) is that we will be presented with two functions (\(\pm\)), which is not ideal. Ideally, we should just have one function as the derivative.} I have the following equation and want to find the derivative of \(y\) w.r.t \(x\)
+\begin{equation}
+  x^2+y^2=1
+\end{equation}
+
+
+Applying the differentiation on both sides, we get
+\begin{equation}
+  2x+\odv{y^2}{x}=0
+\end{equation}
+
+
+The real question is what is the derivative of \(y^2\). Since \(y\) is a function of \(x\), we cannot just assume this is just a constant. But if we apply the chain rule
+\begin{equation}
+  2x+2y\odv{y}{x} = 0
+\end{equation}
+
+
+We get to rearrange this and end up with
+\begin{equation}
+  \odv{y}{x} = -\frac{x}{y}
+\end{equation}

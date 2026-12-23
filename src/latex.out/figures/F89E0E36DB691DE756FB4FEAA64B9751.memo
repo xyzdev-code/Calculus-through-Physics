@@ -1,0 +1,5 @@
+\mmzMemo 
+\global \mmzContextExtra {}%
+%
+\mmzSource 
+\begin {tikzpicture}[thick, >=stealth] \fill [gray!25] (0,0) rectangle (4,4); \draw (0,0) rectangle (4,4); \node [anchor=west] at (0.25,0.65) {\(\mathbf {B}\) (in)}; \draw (2.3,1.2) -- (5.2,1.2) -- (5.2,3.0) -- (2.3,3.0) -- cycle; \draw (5.2,2.75) -- (5.2,2.55); \draw (5.2,1.90) -- (5.2,1.45); \draw [->] (5.2,2.1) -- (6.2,2.1); \node [above] at (5.9,2.1) {\(v\)}; \end {tikzpicture}
