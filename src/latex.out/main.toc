@@ -26,3 +26,4 @@
 \contentsline {chapter}{\numberline {5}Series}{85}{chapter.5}%
 \contentsline {part}{Part\ III\hspace {\betweenumberspace }Calculus II}{87}{part.3}%
 \contentsline {chapter}{\numberline {6}Integrals}{89}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Introduction to integrals}{89}{section.6.1}%

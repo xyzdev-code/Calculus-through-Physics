@@ -1,2 +1,19 @@
 \part{Calculus II}
 \chapter{Integrals}
+\section{Introduction to integrals}
+
+
+As we move into Calculus II, we are ready to tackle the second core concept core to calculus, the \textbf{integral}. Our apparatus this time shall be a \emph{wire}. A wire is perhaps the most quintessentially "electrical" thing in our lives. A common way to quantify the charge of such objects is the charge per unit length, commonly denoted \(\lambda \). We can write this as the following with \(\dd x\) being an infinitesimal element of the line and \(\dd Q\) being an infinitesimal electric charge:
+\begin{equation}
+  \lambda = \odv{Q}{x}
+\end{equation}
+
+
+
+If I were to give an arbitrary \(Q(x)\), you would trivially find \(\lambda\) through the process of differentiation. But what if we did not have the distribution of the charges, but I was able to give you measurements of the charge density instead? We shall start with the simplest case, suppose I have a piece of wire of length \(L\) and I observe a constant charge per unit length \(c\). In this case, it should be quite obvious that the total charge is \(cL\). However, as we up the ante and introduce a linear relationship between charge density and position of the wire as in \(\lambda(x) = x\), this starts becoming less straightforward. We need to get to the bottom of this problem, what are we even trying to find. The total charge, by its name, can be viewed as the sum of all the charge density along the wire multiplied by the length the charge density describes
+\begin{equation}
+  \text{Total charge} = \sum (\lambda \text{ at that point})(\text{some length})
+\end{equation}
+
+
+If we have a charge density that varies, we need to somehow apply this formula. The conundrum is that if we were to use a finite sum, by its very nature, we would end up with only an approximation for the total charge, for charge density varies. We can ignore this problem, however, by using the same methodology we used for derivatives. We consider tiny segments of the wire (length tends to 0) that has essentially constant charge density. Then we simply add up this infinite amount of charge density products that we end up with the correct answer.
