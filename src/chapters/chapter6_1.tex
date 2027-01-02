@@ -16,4 +16,21 @@ If I were to give an arbitrary \(Q(x)\), you would trivially find \(\lambda\) th
 \end{equation}
 
 
-If we have a charge density that varies, we need to somehow apply this formula. The conundrum is that if we were to use a finite sum, by its very nature, we would end up with only an approximation for the total charge, for charge density varies. We can ignore this problem, however, by using the same methodology we used for derivatives. We consider tiny segments of the wire (length tends to 0) that has essentially constant charge density. Then we simply add up this infinite amount of charge density products that we end up with the correct answer.
+If we have a charge density that varies, we need to somehow apply this formula. The conundrum is that if we were to use a finite sum, by its very nature, we would end up with only an approximation for the total charge, for charge density varies. We can ignore this problem, however, by using the same methodology we used for derivatives. We consider tiny segments of the wire (length tends to 0). Then we simply add up this infinite amount of charge density multiplied by a length that tends to 0, and we end up with the correct answer.\footnote{Another helpful way of thinking about this is the \emph{error} of the sum. As the number of points we pick to sum up increases, the error of the approximation of the area decreases. At infinity, the error becomes zero.}
+
+
+Another helpful way of framing this problem is by considering the geometrical implication of the product.
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[xlabel=\(x\), ylabel=\(y\), axis lines=left, xmin=0, xmax=3, ymin=0, ymax=12, ytick = {10}, yticklabels= {\(c\)}, xtick = {0,3}, xticklabels= {\(0\), \(L\)}]
+      \addplot[mark=none, color=blue, name path=c, domain=0:3]{10};
+      \addplot[draw=none, fill=blue!10] coordinates {(0,0) (0,10) (3,10) (3,0)} \closedcycle;
+      \node at (axis cs:1.5, 5) {\(cL\)};
+    \end{axis}
+  \end{tikzpicture} 
+  \caption{Graph of a constant function \(y=c\).}
+\end{figure}
+
+
+The area under a charge density v.s. length graph gives us the total charge of the wire of some particular length. The sum we were talking about really is also an area problem. For constant and even linear functions, we can find that area by simple geometry. However, as we progress to more complex function, it is not obvious what is the area under such graphs. We need a new tool for this, the \emph{integral}.

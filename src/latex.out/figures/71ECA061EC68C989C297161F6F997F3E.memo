@@ -1,0 +1,5 @@
+\mmzMemo 
+\global \mmzContextExtra {}%
+%
+\mmzSource 
+\begin {tikzpicture} \begin {axis}[xlabel=\(x\), ylabel=\(y\), axis lines=left, xmin=0, xmax=3, ytick = {10}, yticklabels= {\(c\)}, xtick = {0,3}, xticklabels= {\(0\), \(L\)}] \addplot [mark=none, color=blue, name path=c]{10}; \path [name path=axis] (0,0) -- (3,0); \addplot [fill=blue!30] fill between [of=c and axis, soft clip={domain=0:3}]; \end {axis} \end {tikzpicture}

@@ -1,0 +1,5 @@
+\mmzMemo 
+\global \mmzContextExtra {}%
+%
+\mmzSource 
+\begin {tikzpicture} \begin {axis}[xlabel=\(x\), ylabel=\(y\), axis lines=left, xmin=0, xmax=3, ymin=0, ymax=12, ytick = {10}, yticklabels= {\(c\)}, xtick = {0,3}, xticklabels= {\(0\), \(L\)}] \addplot [mark=none, color=blue, name path=c, domain=0:3]{10}; \addplot [draw=none, fill=blue!30] coordinates {(0,0) (0,10) (3,10) (3,0)} \closedcycle ; \end {axis} \end {tikzpicture}
